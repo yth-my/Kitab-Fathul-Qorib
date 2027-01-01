@@ -2,8 +2,9 @@
 
 Web Kitab Fathul Qorib: matan **Ghayah wa Taqrib** karya Qadhi Abu Syuja' Ahmad bin Al-Husain Al-Ashfahani (w. 593 H), fiqih mazhab Syafi'i, beserta:
 
-- **Matan** Arab
-- **Makna** per kata/frasa (makna gandul khas pesantren)
+- **Matan** Arab berharakat lengkap
+- **Cara Baca Pesantren** — makna gandul berkode jabatan kata (م mubtada/utawi, خ khabar/iku, ظ zharaf/ingdalem, ج jar-majrur/kelawan-saking-maring, ح hal/hale, ب badal/rupane, ص sifat/kang, ع athaf/lan, ف fa'il, مف maf'ul bih, إ istitsna/anging, ن nafi/ora), bisa ditampil-sembunyikan dengan tombol Cara Baca Pesantren
+- **Makna** per kata/frasa berharakat
 - **Terjemah** Bahasa Indonesia
 - **Rincian** penjelasan per fasal
 - **Hasyiyah** — ringkasan catatan ulama (mis. Hasyiyah Al-Bajuri), ditandai sebagai ringkasan, bukan teks hasyiyah utuh
@@ -28,4 +29,4 @@ Aktifkan di Settings → Pages → Branch `main`, folder `/docs` bila belum akti
 
 ## Catatan
 
-Matan klasik domain publik. Terjemah, makna, rincian, ringkasan hasyiyah, pemilihan dalil, dan contoh masalah bahtsul masail disusun sebagai bahan belajar; untuk fatwa dan pengamalan, rujuk guru/ulama dan kitab syarah mu'tabar seperti Fathul Qorib Al-Mujib karya Ibnu Qasim Al-Ghazzi.
+Matan klasik domain publik. Harakat matan dan makna, cara baca pesantren, terjemah, rincian, ringkasan hasyiyah, pemilihan dalil, dan contoh masalah bahtsul masail disusun sebagai bahan belajar; untuk fatwa dan pengamalan, rujuk guru/ulama dan kitab syarah mu'tabar seperti Fathul Qorib Al-Mujib karya Ibnu Qasim Al-Ghazzi.
