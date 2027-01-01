@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitab Fathul Qorib — Matan, Terjemah, Rincian, Dalil & Masalah</title>
+<meta name="description" content="Kitab Fathul Qorib: matan Ghayah wa Taqrib Abu Syuja' beserta terjemah Bahasa Indonesia, rincian penjelasan, dalil pendukung, dan masalah bahtsul masail beserta cara menanganinya.">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4ec;--card:#fffdf7;--ink:#1c2a20;--muted:#5d6b60;--green:#14532d;--green2:#1b6b3a;--gold:#b8860b;--line:#e3dcc8;--arab:30px}
+body.dark{--bg:#101812;--card:#182219;--ink:#eef3ec;--muted:#a9b8ab;--line:#2b3a2e;--gold:#d9a441}
+*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+header{background:linear-gradient(160deg,#0d3b20,#1b6b3a);color:#fff;padding:28px 18px 22px;text-align:center}
+header .arab-title{font-family:'Amiri Quran',serif;font-size:42px;line-height:1.5;color:#f3d27a}
+header h1{margin:2px 0;font-size:26px}header p{margin:4px auto;max-width:640px;color:#dcefe0;font-size:14px}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+.toolbar input{flex:1;min-width:180px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:15px}
+button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;min-height:44px}
+button.on{background:var(--green2);color:#fff;border-color:var(--green2)}
+.chapter{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 4px 18px rgba(20,60,35,.06)}
+.chapter h2{margin:0 0 2px;color:var(--green2)}body.dark .chapter h2{color:#8fd0a5}
+.chapter .ar{font-family:'Amiri Quran',serif;font-size:28px;color:var(--gold)}
+.badge{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.badge.full{background:#dcf2e2;color:#14532d}.badge.part{background:#fdf0d3;color:#7a5a00}.badge.soon{background:#eee7d6;color:#6b6250}
+.fasal{border-top:1px dashed var(--line);padding:16px 0 4px;margin-top:14px}
+.fasal h3{margin:0 0 8px;font-size:17px}
+.matan{font-family:'Amiri Quran',serif;font-size:var(--arab);line-height:2.05;text-align:right;direction:rtl;background:rgba(184,134,11,.07);border-right:4px solid var(--gold);border-radius:10px;padding:12px 16px}
+.label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:14px 0 4px}
+.terjemah{margin:0}.rincian{margin:4px 0;padding-left:20px}.dalil{background:rgba(27,107,58,.07);border-radius:10px;padding:10px 14px}
+.dalil .ar{font-family:'Amiri Quran',serif;font-size:24px;direction:rtl;text-align:right;line-height:1.9}
+.masalah{background:rgba(184,134,11,.08);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}.masalah p{margin:4px 0}.note{color:var(--muted);font-size:14px}.outline{columns:2;column-gap:28px;padding-left:20px}@media(max-width:560px){.outline{columns:1}header .arab-title{font-size:34px}}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px 40px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<div class="arab-title">فتح القريب المجيب</div>
+<h1>Kitab Fathul Qorib</h1>
+<p>Matan <b>Ghayah wa Taqrib</b> karya Qadhi Abu Syuja' Ahmad bin Al-Husain Al-Ashfahani (w. 593 H), fiqih mazhab Syafi'i — beserta terjemah Bahasa Indonesia, rincian penjelasan, dalil pendukung, dan masalah yang lazim dibahas dalam bahtsul masail beserta cara menanganinya.</p>
+</header>
+<div class="wrap">
+<div class="toolbar">
+<input id="cari" type="search" placeholder="Cari bab / fasal / kata kunci…">
+<button id="btnTerjemah" class="on">Terjemah</button>
+<button id="btnMakna" class="on">Makna</button>
+<button id="btnHasyiyah" class="on">Hasyiyah</button>
+<button id="btnDalil" class="on">Dalil</button>
+<button id="btnMasalah" class="on">Masalah</button>
+<button id="btnArab">Arab A+</button>
+<button id="btnGelap">🌙</button>
+</div>
+<p class="note" id="status"></p>
+<main id="isi"></main>
+</div>
+<footer>Kitab Fathul Qorib — matan klasik domain publik. Terjemah, rincian, pemilihan dalil, dan contoh masalah bahtsul masail disusun sebagai bahan belajar; untuk fatwa dan pengamalan, rujuk guru/ulama dan kitab syarah mu'tabar seperti Fathul Qorib Al-Mujib karya Ibnu Qasim Al-Ghazzi.</footer>
+<script>
+const DATA=[
+{id:"muqaddimah",judul:"Muqaddimah",arab:"المقدمة",status:"full",fasal:[
+{judul:"Pembuka pengarang",matan:"بسم الله الرحمن الرحيم. الحمد لله رب العالمين وصلى الله على سيدنا محمد النبي وآله الطاهرين وصحابته أجمعين. قال القاضي أبو شجاع أحمد بن الحسين بن أحمد الأصفهاني رحمه الله تعالى: سألني بعض الأصدقاء حفظهم الله تعالى أن أعمل مختصرًا في الفقه على مذهب الإمام الشافعي رحمه الله تعالى عليه ورضوانه في غاية الاختصار ونهاية الإيجاز ليقرب على المتعلم درسه ويسهل على المبتدئ حفظه، وأن أكثر فيه من التقسيمات وحصر الخصال فأجبته إلى ذلك طالبًا للثواب راغبًا إلى الله تعالى في التوفيق للصواب إنه على ما يشاء قدير وبعباده لطيف خبير.",
+terjemah:"Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang. Segala puji bagi Allah Rabb semesta alam, semoga shalawat tercurah kepada junjungan kami Nabi Muhammad, keluarga beliau yang suci, dan seluruh sahabat beliau. Qadhi Abu Syuja' Ahmad bin Al-Husain bin Ahmad Al-Ashfahani rahimahullah berkata: sebagian sahabat memintaku menyusun ringkasan fiqih menurut mazhab Imam Syafi'i rahimahullah, sangat ringkas dan padat, agar pelajar mudah mempelajarinya dan pemula mudah menghafalnya, serta memperbanyak pembagian dan pembatasan hitungan (ciri-ciri hukum). Aku penuhi permintaan itu dengan mengharap pahala dan memohon kepada Allah taufik menuju kebenaran; sesungguhnya Dia Mahakuasa atas segala yang Dia kehendaki, Maha Lembut lagi Maha Mengetahui keadaan hamba-Nya.",
+rincian:["Kitab ini matan (teks inti) fiqih Syafi'i untuk pemula; syarah terkenalnya Fathul Qorib Al-Mujib karya Ibnu Qasim Al-Ghazzi.","Ciri khasnya: hukum diringkas dalam hitungan pasti (mis. fardhu wudhu enam) dan pembagian yang jelas, memudahkan hafalan.","Urutan kitab: ibadah, muamalah, faraidh-wasiat, nikah, jinayat, hudud, jihad, makanan/sembelihan, lomba-panahan, sumpah-nazar, peradilan, memerdekakan budak."],
+dalil:[{sumber:"Hadis — keutamaan memahami agama (HR. Bukhari & Muslim)",ar:"مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ",arti:"Barang siapa Allah kehendaki kebaikan padanya, Allah pahamkan dia dalam agama."}]}
+]},
+{id:"thaharah",judul:"Kitab Thaharah (Bersuci)",arab:"كتاب الطهارة",status:"full",fasal:[
+{judul:"Macam-macam air dan pembagiannya",matan:"المياه التي يجوز التطهير بها سبع مياه: ماء السماء، وماء البحر، وماء النهر، وماء البئر، وماء العين، وماء الثلج، وماء البرد. ثم المياه على أربعة أقسام: طاهر مطهر غير مكروه وهو الماء المطلق، وطاهر مطهر مكروه وهو الماء المشمس، وطاهر غير مطهر وهو الماء المستعمل والمتغير بما خالطه من الطاهرات، وماء نجس وهو الذي حلت فيه نجاسة وهو دون القلتين أو كان قلتين فتغير، والقلتان: خمس مائة رطل بغدادي تقريبًا في الأصح.",
+terjemah:"Air yang boleh dipakai bersuci ada tujuh: air langit (hujan), air laut, air sungai, air sumur, air mata air, air salju, dan air embun/es (barad). Kemudian air terbagi empat: (1) suci menyucikan tidak makruh, yaitu air mutlak; (2) suci menyucikan tetapi makruh, yaitu air musyammas (terjemur matahari); (3) suci tidak menyucikan, yaitu air musta'mal (bekas dipakai bersuci) dan air yang berubah karena bercampur benda suci; (4) air najis, yaitu air yang kemasukan najis sedangkan ia kurang dari dua qullah, atau dua qullah tetapi berubah. Dua qullah adalah 500 rithl Baghdad kira-kira, menurut pendapat yang paling sahih.",
+makna:[["المياه","air-air (jamak ماء)"],["يجوز التطهير بها","boleh/sah bersuci dengannya"],["ماء السماء","air langit, maksudnya hujan"],["البرد","embun/es batu kecil dari langit"],["طاهر مطهر","suci lagi menyucikan"],["الماء المطلق","air mutlak, belum terikat campuran"],["المشمس","yang dipanaskan matahari"],["المستعمل","bekas dipakai (menghilangkan hadats)"],["حلت فيه نجاسة","najis masuk/bercampur padanya"],["القلتان","dua qullah (ukuran air banyak)"],["رطل بغدادي","kati ukuran Baghdad"]],
+rincian:["Tujuh air itu pada hakikatnya satu kaidah: setiap air yang turun dari langit atau memancar dari bumi dan masih pada sifat asalnya.","Air mutlak: suci menyucikan, tidak makruh — inilah yang dipakai wudhu, mandi, menghilangkan najis.","Air musyammas makruh dipakai pada badan menurut matan, dengan syarat-syarat dalam syarah (di negeri panas, dalam bejana logam, dsb.).","Air musta'mal suci tapi tidak menyucikan lagi; air berubah karena campuran suci (mis. teh) juga tidak menyucikan.","Air sedikit (<2 qullah) kena najis = najis walau tidak berubah; air ≥2 qullah hanya najis bila berubah warna, rasa, atau bau.","Dua qullah ±500 rithl Baghdad, kira-kira setara ±216 liter (perkiraan ulama kontemporer)."],
+hasyiyah:"Ringkasan Hasyiyah Al-Bajuri: pembagian empat ini pembagian hukum pemakaian, bukan zat airnya; air musyammas kemakruhannya karena dikhawatirkan penyakit kulit (barash) menurut riwayat yang diperselisihkan, dan hanya pada pemakaian di badan. Air musta'mal yang sedikit tidak menyucikan karena telah terangkat hadats dengannya.",
+dalil:[{sumber:"QS. Al-Furqan: 48",ar:"وَأَنزَلْنَا مِنَ السَّمَاءِ مَاءً طَهُورًا",arti:"Dan Kami turunkan dari langit air yang suci menyucikan."},{sumber:"Hadis air laut (HR. Abu Dawud, Tirmidzi, Nasa'i, Ibnu Majah)",ar:"هُوَ الطَّهُورُ مَاؤُهُ الْحِلُّ مَيْتَتُهُ",arti:"Laut itu suci airnya, halal bangkainya."},{sumber:"Hadis dua qullah (HR. Abu Dawud, Tirmidzi, Ibnu Majah)",ar:"إِذَا كَانَ الْمَاءُ قُلَّتَيْنِ لَمْ يَحْمِلِ الْخَبَثَ",arti:"Apabila air mencapai dua qullah, ia tidak menanggung najis (tidak menjadi najis)."}]},
+{judul:"Kulit bangkai disamak",matan:"فصل: وجلود الميتة تطهر بالدباغ إلا جلد الكلب والخنزير، وما تولد منهما أو من أحدهما، وعظم الميتة وشعرها نجس إلا الآدمي.",
+terjemah:"Pasal: Kulit bangkai menjadi suci dengan disamak, kecuali kulit anjing dan babi, dan hewan yang lahir dari keduanya atau salah satunya. Tulang dan rambut bangkai najis, kecuali manusia.",
+makna:[["جلود الميتة","kulit-kulit bangkai"],["تطهر بالدباغ","suci dengan penyamakan"],["ما تولد منهما","yang lahir dari keduanya"],["عظم","tulang"],["شعرها","rambut/bulunya"],["الآدمي","manusia"]],
+rincian:["Penyamakan menghilangkan sisa daging/lemak dan bau busuk sehingga kulit suci lahir batin, boleh dipakai.","Pengecualian anjing, babi, dan keturunannya: najis 'ain, tidak suci dengan samak.","Tulang, tanduk, kuku, rambut bangkai najis; anggota manusia suci, hidup maupun mati."],
+hasyiyah:"Ringkasan Al-Bajuri: yang disamak harus kulit yang asalnya suci waktu hidup; samak dengan bahan yang menghilangkan kebusukan, tidak cukup hanya dijemur. Rambut manusia suci karena kemuliaan manusia.",
+dalil:[{sumber:"Hadis samak kulit (HR. Muslim)",ar:"إِذَا دُبِغَ الْإِهَابُ فَقَدْ طَهُرَ",arti:"Apabila kulit telah disamak, maka ia telah suci."}]},
+{judul:"Bejana emas dan perak",matan:"فصل: ولا يجوز استعمال أواني الذهب والفضة ويجوز استعمال غيرهما من الأواني.",
+terjemah:"Pasal: Tidak boleh memakai bejana emas dan perak; boleh memakai bejana dari selain keduanya.",
+makna:[["لا يجوز استعمال","tidak boleh menggunakan"],["أواني","bejana-bejana"],["الذهب والفضة","emas dan perak"],["غيرهما","selain keduanya"]],
+rincian:["Haram memakai bejana emas/perak untuk makan, minum, wudhu, dan pemakaian lain, bagi laki-laki dan perempuan.","Bejana dari bahan lain (kaca, tanah, plastik, logam selain emas-perak) boleh.","Syarah merinci: yang dilapisi emas/perak dan tambalan perak besar karena hiasan juga terlarang."],
+hasyiyah:"Ringkasan Al-Bajuri: larangan karena kesombongan dan menyakiti hati orang miskin; menyimpan bejana emas-perak tanpa dipakai juga haram menurut pendapat mu'tamad karena menyimpan alat maksiat.",
+dalil:[{sumber:"HR. Bukhari & Muslim",ar:"لَا تَشْرَبُوا فِي آنِيَةِ الذَّهَبِ وَالْفِضَّةِ",arti:"Janganlah kalian minum pada bejana emas dan perak."}]},
+{judul:"Siwak",matan:"فصل: والسواك مستحب في كل حال إلا بعد الزوال للصائم، وهو في ثلاثة مواضع أشد استحبابًا: عند تغير الفم من أزم وغيره، وعند القيام من النوم، وعند القيام إلى الصلاة.",
+terjemah:"Pasal: Bersiwak disunnahkan dalam setiap keadaan, kecuali setelah matahari tergelincir (zawal) bagi orang berpuasa. Ia lebih sangat disunnahkan pada tiga tempat: ketika mulut berubah baunya karena lama diam dan lainnya, ketika bangun dari tidur, dan ketika hendak shalat.",
+makna:[["السواك","bersiwak/menggosok gigi"],["مستحب","disunnahkan"],["بعد الزوال","setelah matahari tergelincir"],["أشد استحبابا","lebih kuat kesunnahannya"],["تغير الفم من أزم","berubahnya mulut karena lama diam"],["القيام إلى الصلاة","berdiri hendak shalat"]],
+rincian:["Siwak sunnah muakkad; alatnya kayu arak dan semisalnya, juga sikat gigi diniatkan siwak.","Bagi yang puasa makruh setelah zawal menurut matan karena menghilangkan bau mulut yang dicintai Allah.","Tiga waktu paling ditekankan: mulut berubah, bangun tidur, hendak shalat."],
+hasyiyah:"Ringkasan Al-Bajuri: kemakruhan setelah zawal bagi yang puasa adalah pendapat yang dipilih matan; sebagian ulama memakruhkannya sepanjang hari puasa, sebagian tidak memakruhkan sama sekali.",
+dalil:[{sumber:"HR. Bukhari & Muslim",ar:"لَوْلَا أَنْ أَشُقَّ عَلَى أُمَّتِي لَأَمَرْتُهُمْ بِالسِّوَاكِ عِنْدَ كُلِّ صَلَاةٍ",arti:"Seandainya tidak memberatkan umatku, niscaya aku perintahkan mereka bersiwak pada setiap shalat."}]},
+{judul:"Fardhu dan sunnah wudhu",matan:"فصل: وفروض الوضوء ستة أشياء: النية عند غسل الوجه، وغسل الوجه، وغسل اليدين مع المرفقين، ومسح بعض الرأس، وغسل الرجلين إلى الكعبين، والترتيب على ما ذكرناه. وسننه عشرة أشياء: التسمية، وغسل الكفين قبل إدخالهما الإناء، والمضمضة، والاستنشاق، ومسح جميع الرأس، ومسح الأذنين ظاهرهما وباطنهما بماء جديد، وتخليل اللحية الكثة، وتخليل أصابع اليدين والرجلين، وتقديم اليمنى على اليسرى، والطهارة ثلاثًا ثلاثًا، والموالاة.",
+terjemah:"Pasal: Fardhu wudhu ada enam: niat ketika membasuh wajah, membasuh wajah, membasuh kedua tangan beserta kedua siku, mengusap sebagian kepala, membasuh kedua kaki sampai kedua mata kaki, dan tertib sesuai urutan yang kami sebutkan. Sunnahnya sepuluh: membaca basmalah, membasuh kedua telapak tangan sebelum memasukkannya ke bejana, berkumur, menghirup air ke hidung, mengusap seluruh kepala, mengusap kedua telinga luar-dalam dengan air baru, menyela jenggot yang tebal, menyela jari-jari tangan dan kaki, mendahulukan kanan atas kiri, membasuh tiga-tiga kali, dan muwalah (berturut-turut).",
+makna:[["فروض الوضوء","fardhu-fardhu wudhu"],["النية عند غسل الوجه","niat bersamaan membasuh wajah"],["مع المرفقين","beserta kedua siku"],["مسح بعض الرأس","mengusap sebagian kepala"],["إلى الكعبين","sampai kedua mata kaki"],["الترتيب","tertib/berurutan"],["التسمية","membaca basmalah"],["المضمضة","berkumur"],["الاستنشاق","menghirup air ke hidung"],["تخليل اللحية الكثة","menyela jenggot yang tebal"],["تقديم اليمنى","mendahulukan yang kanan"],["الموالاة","berturut-turut tanpa jeda lama"]],
+rincian:["Niat di hati bersamaan basuhan wajah pertama; melafalkan niat sunnah.","Batas wajah: panjang dari tempat tumbuh rambut kepala sampai dagu, lebar antara dua telinga.","Mengusap sebagian kepala cukup walau sehelai rambut dalam batas kepala, menurut mazhab Syafi'i.","Sunnah sepuluh dalam matan; syarah menambah antara lain doa sesudah wudhu dan shalat dua rakaat."],
+hasyiyah:"Ringkasan Al-Bajuri: niat wudhu misalnya 'nawaitul wudhu'a liraf'il hadats' atau 'listibahatis shalah'; niat yang dibarengi basuhan pertama wajah agar tidak terpisah. Mengusap telinga dengan air baru adalah sunnah tersendiri, bukan bagian usapan kepala.",
+dalil:[{sumber:"QS. Al-Ma'idah: 6",ar:"يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ وَامْسَحُوا بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ",arti:"Wahai orang-orang beriman, apabila kalian hendak shalat, basuhlah wajah kalian dan tangan kalian sampai siku, usaplah kepala kalian, dan (basuhlah) kaki kalian sampai mata kaki."},{sumber:"Hadis niat (HR. Bukhari & Muslim)",ar:"إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ",arti:"Sesungguhnya amal-amal itu tergantung niatnya."}]},
+{judul:"Istinja dan adab buang hajat",matan:"فصل: والاستنجاء واجب من البول والغائط، والأفضل أن يستنجي بالأحجار ثم يتبعها بالماء، ويجوز أن يقتصر على الماء أو على ثلاثة أحجار ينقي بهن المحل، فإذا أراد الاقتصار على أحدهما فالماء أفضل، ويجتنب استقبال القبلة واستدبارها في الصحراء، ويجتنب البول والغائط في الماء الراكد وتحت الشجرة المثمرة وفي الطريق والظل والثقب، ولا يتكلم على البول والغائط، ولا يستقبل الشمس والقمر ولا يستدبرهما.",
+terjemah:"Pasal: Istinja wajib dari kencing dan buang air besar. Yang paling utama beristinja dengan batu kemudian mengikutinya dengan air. Boleh mencukupkan dengan air saja atau tiga batu yang membersihkan tempatnya; jika hendak mencukupkan salah satu, air lebih utama. Dijauhi menghadap kiblat dan membelakanginya di padang terbuka, dan dijauhi kencing/buang air di air yang diam, di bawah pohon berbuah, di jalan, di tempat teduh, dan di lubang. Tidak berbicara ketika kencing dan buang air, dan tidak menghadap matahari dan bulan serta tidak membelakangi keduanya.",
+makna:[["الاستنجاء","membersihkan qubul/dubur sesudah buang hajat"],["الأفضل","yang paling utama"],["يتبعها بالماء","mengikutinya dengan air"],["يقتصر على","mencukupkan diri dengan"],["ينقي بهن المحل","membersihkan tempatnya dengan batu itu"],["استقبال القبلة واستدبارها","menghadap kiblat dan membelakanginya"],["الماء الراكد","air yang diam/tenang"],["الثقب","lubang (tanah)"]],
+rincian:["Istinja wajib menghilangkan najis dari jalan keluar; gabungan batu lalu air paling utama.","Cukup air saja atau minimal tiga batu/usapan yang bersih; benda padat suci yang membersihkan disamakan batu dalam syarah.","Adab: tidak menghadap/membelakangi kiblat di tempat terbuka, tidak di air diam, jalan, teduhan, bawah pohon berbuah, lubang; tidak bicara; tidak menghadap matahari-bulan."],
+hasyiyah:"Ringkasan Al-Bajuri: istinja dengan batu disyaratkan najis belum kering dan belum melampaui tempat keluarnya; bila melampaui atau kering, wajib air. Larangan menghadap kiblat di bangunan tertutup berbeda hukumnya menurut syarah.",
+dalil:[{sumber:"HR. Bukhari & Muslim",ar:"إِذَا أَتَى أَحَدُكُمُ الْغَائِطَ فَلَا يَسْتَقْبِلِ الْقِبْلَةَ وَلَا يُوَلِّهَا ظَهْرَهُ",arti:"Apabila salah seorang kalian buang hajat, jangan menghadap kiblat dan jangan membelakanginya."}]},
+{judul:"Pembatal wudhu",matan:"فصل: والذي ينقض الوضوء ستة أشياء: ما خرج من السبيلين، والنوم على غير هيئة المتمكن، وزوال العقل بسكر أو مرض، ولمس الرجل المرأة الأجنبية من غير حائل، ومس فرج الآدمي بباطن الكف، ومس حلقة دبره على الجديد.",
+terjemah:"Pasal: Yang membatalkan wudhu ada enam: sesuatu yang keluar dari dua jalan (qubul dan dubur), tidur tidak dalam keadaan duduk mantap, hilangnya akal karena mabuk atau sakit, laki-laki menyentuh perempuan ajnabiyah (bukan mahram) tanpa penghalang, menyentuh kemaluan manusia dengan telapak tangan bagian dalam, dan menyentuh lingkaran duburnya menurut qaul jadid.",
+makna:[["ينقض الوضوء","membatalkan wudhu"],["ما خرج من السبيلين","yang keluar dari dua jalan"],["النوم على غير هيئة المتمكن","tidur tidak dengan posisi duduk mantap"],["زوال العقل","hilangnya akal"],["لمس الرجل المرأة الأجنبية","laki-laki menyentuh perempuan bukan mahram"],["من غير حائل","tanpa penghalang"],["مس فرج الآدمي بباطن الكف","menyentuh kemaluan manusia dengan dalam telapak"],["على الجديد","menurut qaul jadid (pendapat baru Imam Syafi'i)"]],
+rincian:["Keluar dari qubul/dubur membatalkan, apa pun yang keluar, kecuali mani yang mewajibkan mandi.","Tidur duduk mantap menempelkan pantat tidak membatalkan; tidur miring/terlentang membatalkan.","Sentuhan kulit laki-laki-perempuan bukan mahram membatalkan wudhu keduanya menurut mazhab Syafi'i.","Menyentuh kemaluan/dubur dengan telapak dalam membatalkan; dengan punggung tangan tidak."],
+hasyiyah:"Ringkasan Al-Bajuri: 'ajnabiyah' dikecualikan mahram, anak kecil yang belum menimbulkan syahwat, dan yang disentuh rambut/gigi/kukunya menurut perincian syarah. Qaul qadim tidak membatalkan sentuhan dubur, qaul jadid membatalkannya dan inilah mu'tamad.",
+dalil:[{sumber:"QS. Al-Ma'idah: 6",ar:"أَوْ لَامَسْتُمُ النِّسَاءَ فَلَمْ تَجِدُوا مَاءً فَتَيَمَّمُوا",arti:"Atau kalian menyentuh perempuan, lalu kalian tidak mendapat air, maka bertayammumlah."},{sumber:"Hadis menyentuh kemaluan (HR. Abu Dawud, Tirmidzi, Nasa'i, Ibnu Majah)",ar:"مَنْ مَسَّ ذَكَرَهُ فَلْيَتَوَضَّأْ",arti:"Barang siapa menyentuh kemaluannya, hendaklah ia berwudhu."}]},
+{judul:"Penyebab mandi wajib",matan:"فصل: والذي يوجب الغسل ستة أشياء: ثلاثة تشترك فيها الرجال والنساء، وهي التقاء الختانين، وإنزال المني، والموت، وثلاثة تختص بها النساء، وهي الحيض، والنفاس، والولادة.",
+terjemah:"Pasal: Yang mewajibkan mandi ada enam: tiga bersama bagi laki-laki dan perempuan, yaitu bertemunya dua khitan (jima'), keluarnya mani, dan kematian; dan tiga khusus perempuan, yaitu haid, nifas, dan melahirkan.",
+makna:[["يوجب الغسل","mewajibkan mandi"],["ثلاثة تشترك فيها","tiga yang bersama padanya"],["التقاء الختانين","bertemunya dua khitan (jima')"],["إنزال المني","keluarnya mani"],["تختص بها النساء","khusus bagi perempuan"],["النفاس","darah sesudah melahirkan"],["الولادة","melahirkan"]],
+rincian:["Jima' mewajibkan mandi walau tidak keluar mani, bila hasyafah masuk.","Keluar mani dengan syahwat atau tanpa, tidur atau jaga, mewajibkan mandi.","Mayit muslim wajib dimandikan (fardhu kifayah), kecuali syahid dan keguguran tertentu pada bab shalat.","Haid, nifas, dan melahirkan (walau tanpa darah menurut syarah) mewajibkan mandi sesudah suci."],
+hasyiyah:"Ringkasan Al-Bajuri: 'bertemu dua khitan' maksudnya masuknya hasyafah ke farji, bukan sekadar bersentuhan. Mani dikenali dengan tanda-tandanya dalam syarah bila ragu antara mani dan madzi.",
+dalil:[{sumber:"QS. Al-Ma'idah: 6",ar:"وَإِنْ كُنْتُمْ جُنُبًا فَاطَّهَّرُوا",arti:"Dan jika kalian junub, maka mandilah (bersucilah)."},{sumber:"HR. Muslim",ar:"إِذَا جَلَسَ بَيْنَ شُعَبِهَا الأَرْبَعِ وَمَسَّ الْخِتَانُ الْخِتَانَ فَقَدْ وَجَبَ الْغُسْلُ",arti:"Apabila ia duduk di antara empat cabang (tangan-kaki) perempuan dan khitan bertemu khitan, telah wajib mandi."}]},
+{judul:"Fardhu dan sunnah mandi",matan:"فصل: وفرائض الغسل ثلاثة أشياء: النية، وإزالة النجاسة إن كانت على بدنه، وإيصال الماء إلى جميع الشعر والبشرة. وسننه خمسة أشياء: التسمية، والوضوء قبله، وإمرار اليد على الجسد، والموالاة، وتقديم اليمنى على اليسرى.",
+terjemah:"Pasal: Fardhu mandi ada tiga: niat, menghilangkan najis jika ada pada badannya, dan menyampaikan air ke seluruh rambut dan kulit. Sunnahnya lima: basmalah, wudhu sebelumnya, menggosokkan tangan ke badan, muwalah, dan mendahulukan kanan atas kiri.",
+makna:[["فرائض الغسل","fardhu-fardhu mandi"],["إزالة النجاسة","menghilangkan najis"],["إيصال الماء","menyampaikan air"],["الشعر والبشرة","rambut dan kulit"],["إمرار اليد على الجسد","menggosokkan tangan ke badan"]],
+rincian:["Niat mandi mengangkat hadats besar atau membolehkan shalat.","Air harus sampai ke seluruh kulit dan rambut, termasuk lipatan dan pangkal rambut.","Sunnah: basmalah, wudhu dulu, menggosok badan, berturut-turut, kanan dulu."],
+hasyiyah:"Ringkasan Al-Bajuri: menghilangkan najis disebut fardhu mandi dalam matan agar air tidak menjadi musta'mal/najis; pendapat lain memandangnya syarat di luar mandi. Perempuan tidak wajib mengurai sanggul bila air sampai ke pangkal rambut.",
+dalil:[{sumber:"Hadis mandi Nabi (HR. Bukhari & Muslim dari Aisyah)",ar:"كَانَ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إِذَا اغْتَسَلَ مِنَ الْجَنَابَةِ بَدَأَ فَغَسَلَ يَدَيْهِ وَتَوَضَّأَ كَمَا يَتَوَضَّأُ لِلصَّلَاةِ",arti:"Nabi shallallahu 'alaihi wasallam apabila mandi junub memulai dengan membasuh kedua tangannya dan berwudhu seperti wudhu shalat."}]},
+{judul:"Mandi sunnah tujuh belas",matan:"فصل: والاغتسالات المسنونة سبعة عشر غسلًا: غسل الجمعة، والعيدين، والاستسقاء، والخسوف، والكسوف، والغسل من غسل الميت، والكافر إذا أسلم، والمجنون والمغمى عليه إذا أفاقا، والغسل عند الإحرام، ولدخول مكة، وللوقوف بعرفة، وللمبيت بمزدلفة، ولرمي الجمار الثلاث، وللطواف، وللسعي، ولدخول مدينة الرسول صلى الله عليه وسلم.",
+terjemah:"Pasal: Mandi yang disunnahkan ada tujuh belas: mandi Jumat, dua hari raya, istisqa (minta hujan), gerhana bulan, gerhana matahari, mandi sesudah memandikan mayit, orang kafir apabila masuk Islam, orang gila dan pingsan apabila sadar, mandi ketika ihram, untuk masuk Makkah, untuk wukuf di Arafah, untuk mabit di Muzdalifah, untuk melempar tiga jumrah, untuk thawaf, untuk sa'i, dan untuk masuk kota Rasulullah shallallahu 'alaihi wasallam.",
+makna:[["الاغتسالات المسنونة","mandi-mandi yang disunnahkan"],["الاستسقاء","shalat minta hujan"],["الخسوف والكسوف","gerhana bulan dan matahari"],["المغمى عليه إذا أفاقا","yang pingsan apabila sadar"],["عند الإحرام","ketika ihram"],["رمي الجمار الثلاث","melempar tiga jumrah"]],
+rincian:["Hitungan 17 karena dua hari raya dan tiga jumrah dihitung terpisah dalam perincian syarah.","Mandi Jumat dan hari raya untuk yang hendak menghadiri shalatnya.","Mandi-mandi haji/umrah terkait manasik; perincian waktunya dalam bab haji."],
+hasyiyah:"Ringkasan Al-Bajuri: mandi orang kafir masuk Islam sunnah bila tidak junub sebelumnya; bila junub, wajib menurut syarah. Mandi sesudah memandikan mayit sunnah, bukan wajib.",
+dalil:[{sumber:"HR. Bukhari & Muslim",ar:"إِذَا جَاءَ أَحَدُكُمُ الْجُمُعَةَ فَلْيَغْتَسِلْ",arti:"Apabila salah seorang kalian menghadiri Jumat, hendaklah ia mandi."}]},
+{judul:"Mengusap khuf (sepatu kulit)",matan:"فصل: والمسح على الخفين جائز بثلاثة شرائط: أن يبتدئ لبسهما بعد كمال الطهارة، وأن يكونا ساترين لمحل غسل الفرض من القدمين، وأن يكونا مما يمكن تتابع المشي عليهما. ويمسح المقيم يومًا وليلة، والمسافر ثلاثة أيام بلياليهن، وابتداء المدة من حين يحدث بعد لبس الخفين، فإن مسح في الحضر ثم سافر أو مسح في السفر ثم أقام أتم مسح مقيم. ويبطل المسح بثلاثة أشياء: بخلعهما، وانقضاء المدة، وما يوجب الغسل.",
+terjemah:"Pasal: Mengusap dua khuf boleh dengan tiga syarat: mulai memakainya sesudah sempurna bersuci, keduanya menutupi tempat basuhan fardhu dari kedua kaki, dan keduanya dapat dipakai berjalan terus-menerus. Orang mukim mengusap sehari semalam, musafir tiga hari tiga malam; awal masa dihitung sejak berhadats sesudah memakai khuf. Jika mengusap saat mukim lalu safar, atau mengusap saat safar lalu mukim, ia menyempurnakan usapan orang mukim. Usapan batal dengan tiga hal: melepas keduanya, habisnya masa, dan hal yang mewajibkan mandi.",
+makna:[["المسح على الخفين","mengusap dua khuf"],["بعد كمال الطهارة","sesudah sempurna bersuci"],["ساترين لمحل غسل الفرض","menutupi tempat basuhan fardhu"],["تتابع المشي عليهما","berjalan terus dengan keduanya"],["المقيم والمسافر","orang mukim dan musafir"],["انقضاء المدة","habisnya masa"],["خلعهما","melepas keduanya"]],
+rincian:["Khuf dipakai dalam keadaan suci sempurna (wudhu lengkap) baru boleh diusap menggantikan basuh kaki.","Masa: mukim 24 jam, musafir 72 jam, dihitung dari hadats pertama sesudah memakai.","Batal: khuf dilepas, masa habis, atau junub/mandi wajib."],
+hasyiyah:"Ringkasan Al-Bajuri: kaus kaki tipis yang tidak menahan air dan tidak kuat berjalan tidak disamakan khuf menurut mu'tamad; yang kuat, menutup mata kaki, dan menghalangi air masuk memenuhi syarat dalam perincian ulama.",
+dalil:[{sumber:"HR. Muslim dari Ali",ar:"جَعَلَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ثَلَاثَةَ أَيَّامٍ وَلَيَالِيَهُنَّ لِلْمُسَافِرِ وَيَوْمًا وَلَيْلَةً لِلْمُقِيمِ",arti:"Rasulullah shallallahu 'alaihi wasallam menetapkan tiga hari tiga malam bagi musafir dan sehari semalam bagi mukim (dalam mengusap khuf)."}]},
+{judul:"Tayamum",matan:"فصل: وشرائط التيمم خمسة أشياء: وجود العذر بسفر أو مرض، ودخول وقت الصلاة، وطلب الماء، وتعذر استعماله وإعوازه بعد الطلب، والتراب الطاهر له غبار فإن خالطه جص أو رمل لم يجز. وفرائضه أربعة أشياء: النية، ومسح الوجه، ومسح اليدين مع المرفقين، والترتيب. وسننه ثلاثة أشياء: التسمية، وتقديم اليمنى على اليسرى، والموالاة. والذي يبطل التيمم ثلاثة أشياء: ما أبطل الوضوء، ورؤية الماء في غير وقت الصلاة، والردة. وصاحب الجبائر يمسح عليها ويتيمم ويصلي ولا إعادة عليه إن كان وضعها على طهر، ويتيمم لكل فريضة ويصلي بتيمم واحد ما شاء من النوافل.",
+terjemah:"Pasal: Syarat tayamum ada lima: adanya udzur berupa safar atau sakit, masuknya waktu shalat, mencari air, tidak mampu memakai air dan tidak mendapatkannya sesudah dicari, dan tanah suci yang berdebu; jika bercampur kapur atau pasir, tidak sah. Fardhunya empat: niat, mengusap wajah, mengusap kedua tangan beserta siku, dan tertib. Sunnahnya tiga: basmalah, mendahulukan kanan, muwalah. Pembatalnya tiga: yang membatalkan wudhu, melihat air di luar waktu shalat, dan murtad. Pemakai perban mengusap perbannya, bertayamum, dan shalat, tidak wajib mengulang jika memasangnya dalam keadaan suci. Ia bertayamum untuk setiap shalat fardhu dan boleh shalat sunnah sekehendaknya dengan satu tayamum.",
+makna:[["شرائط التيمم","syarat-syarat tayamum"],["وجود العذر","adanya udzur/halangan"],["طلب الماء","mencari air"],["تعذر استعماله وإعوازه","tidak mampu memakai dan tidak mendapatkannya"],["التراب الطاهر له غبار","tanah suci yang berdebu"],["جص أو رمل","kapur atau pasir"],["صاحب الجبائر","pemakai perban/bidai"],["لا إعادة عليه","tidak wajib mengulang"]],
+rincian:["Tayamum pengganti wudhu/mandi saat air tidak ada atau tidak bisa dipakai karena sakit.","Niat tayamum untuk membolehkan shalat, bukan mengangkat hadats.","Satu tayamum untuk satu fardhu; sunnah boleh banyak.","Perban: usap perban + tayamum; tidak ulang bila dipasang saat suci dan tidak melebihi kebutuhan."],
+hasyiyah:"Ringkasan Al-Bajuri: tanah harus suci berdebu yang menempel di tangan; debu di dinding/karpet yang suci termasuk dalam perincian syarah. Melihat air sesudah shalat tidak mewajibkan ulang bila tayamumnya sah.",
+dalil:[{sumber:"QS. Al-Ma'idah: 6",ar:"فَلَمْ تَجِدُوا مَاءً فَتَيَمَّمُوا صَعِيدًا طَيِّبًا فَامْسَحُوا بِوُجُوهِكُمْ وَأَيْدِيكُمْ مِنْهُ",arti:"Lalu kalian tidak mendapat air, maka bertayamumlah dengan tanah yang baik; usaplah wajah dan tangan kalian dengannya."}]},
+{judul:"Najis dan cara menyucikannya",matan:"فصل: وكل مائع خرج من السبيلين نجس إلا المني، وغسل جميع الأبوال والأرواث واجب إلا بول الصبي الذي لم يأكل الطعام فإنه يطهر برش الماء عليه، ولا يعفى عن شيء من النجاسات إلا اليسير من الدم والقيح، وما لا نفس له سائلة إذا وقع في الإناء ومات فيه فإنه لا ينجسه. والحيوان كله طاهر إلا الكلب والخنزير وما تولد منهما أو من أحدهما، والميتة كلها نجسة إلا السمك والجراد والآدمي، ويغسل الإناء من ولوغ الكلب والخنزير سبع مرات إحداهن بالتراب، ويغسل من سائر النجاسات مرة تأتي عليه والثلاث أفضل، وإذا تخللت الخمرة بنفسها طهرت، وإن خللت بطرح شيء فيها لم تطهر.",
+terjemah:"Pasal: Setiap cairan yang keluar dari dua jalan najis kecuali mani. Membasuh semua kencing dan kotoran wajib, kecuali kencing bayi laki-laki yang belum makan makanan, ia suci dengan memercikkan air padanya. Tidak dimaafkan najis apa pun kecuali sedikit darah dan nanah, dan hewan tak berdarah mengalir yang jatuh ke bejana lalu mati di dalamnya tidak menajiskannya. Semua hewan suci kecuali anjing, babi, dan keturunannya. Semua bangkai najis kecuali ikan, belalang, dan manusia. Bejana bekas jilatan anjing dan babi dibasuh tujuh kali, salah satunya dengan tanah. Dari najis lain dibasuh sekali yang meratainya, tiga kali lebih utama. Jika khamar menjadi cuka dengan sendirinya, ia suci; jika dicukakan dengan memasukkan sesuatu, tidak suci.",
+makna:[["كل مائع خرج من السبيلين","setiap cairan keluar dari dua jalan"],["الأبوال والأرواث","kencing-kencing dan kotoran-kotoran"],["بول الصبي","kencing bayi laki-laki"],["رش الماء عليه","memercikkan air padanya"],["لا يعفى","tidak dimaafkan"],["اليسير من الدم والقيح","sedikit darah dan nanah"],["ما لا نفس له سائلة","yang tidak berdarah mengalir"],["ولوغ الكلب","jilatan anjing"],["تخللت الخمرة بنفسها","khamar menjadi cuka sendiri"]],
+rincian:["Mani suci; madzi, wadi, kencing, tinja najis.","Kencing bayi laki-laki yang hanya minum ASI cukup diperciki air; bayi perempuan dibasuh.","Najis anjing-babi (mughallazhah): tujuh basuhan, salah satu dengan tanah.","Najis lain (mutawassithah): sekali basuh hilang zatnya; tiga kali lebih utama; najis hukmiyah cukup dialiri air."],
+hasyiyah:"Ringkasan Al-Bajuri: sedikit darah-nanah dimaafkan pada pakaian/badan dengan syarat-syarat syarah. Khamar yang berubah sendiri menjadi cuka suci beserta bejananya; bila dicampur bahan, tetap najis.",
+dalil:[{sumber:"HR. Muslim",ar:"طُهُورُ إِنَاءِ أَحَدِكُمْ إِذَا وَلَغَ فِيهِ الْكَلْبُ أَنْ يَغْسِلَهُ سَبْعَ مَرَّاتٍ أُولَاهُنَّ بِالتُّرَابِ",arti:"Sucinya bejana salah seorang kalian apabila dijilat anjing ialah membasuhnya tujuh kali, yang pertama dengan tanah."},{sumber:"Hadis bangkai ikan-belalang (HR. Ahmad, Ibnu Majah)",ar:"أُحِلَّتْ لَنَا مَيْتَتَانِ وَدَمَانِ: السَّمَكُ وَالْجَرَادُ وَالْكَبِدُ وَالطِّحَالُ",arti:"Dihalalkan bagi kita dua bangkai dan dua darah: ikan dan belalang, hati dan limpa."}]},
+{judul:"Haid, nifas, istihadhah",matan:"فصل: ويخرج من الفرج ثلاثة دماء: دم الحيض، والنفاس، والاستحاضة. فالحيض هو الدم الخارج من فرج المرأة على سبيل الصحة من غير سبب الولادة، ولونه أسود محتدم لذاع. والنفاس هو الدم الخارج عقب الولادة. والاستحاضة هو الدم الخارج في غير أيام الحيض والنفاس. وأقل الحيض يوم وليلة، وأكثره خمسة عشر يومًا، وغالبه ست أو سبع. وأقل النفاس لحظة، وأكثره ستون يومًا، وغالبه أربعون يومًا. وأقل الطهر بين الحيضتين خمسة عشر يومًا، ولا حد لأكثره. وأقل زمن تحيض فيه المرأة تسع سنين. وأقل الحمل ستة أشهر، وأكثره أربع سنين، وغالبه تسعة أشهر. ويحرم بالحيض والنفاس ثمانية أشياء: الصلاة، والصوم، وقراءة القرآن، ومس المصحف وحمله، ودخول المسجد، والطواف، والوطء، والاستمتاع بما بين السرة والركبة. ويحرم على الجنب خمسة أشياء: الصلاة، وقراءة القرآن، ومس المصحف وحمله، والطواف، واللبث في المسجد. ويحرم على المحدث ثلاثة أشياء: الصلاة، والطواف، ومس المصحف وحمله.",
+terjemah:"Pasal: Darah yang keluar dari farji ada tiga: haid, nifas, istihadhah. Haid ialah darah keluar dari farji perempuan dalam keadaan sehat bukan karena melahirkan, warnanya hitam pekat menyengat. Nifas ialah darah keluar sesudah melahirkan. Istihadhah ialah darah keluar di luar hari haid dan nifas. Minimal haid sehari semalam, maksimal lima belas hari, umumnya enam atau tujuh. Minimal nifas sesaat, maksimal enam puluh hari, umumnya empat puluh. Minimal suci antara dua haid lima belas hari, maksimalnya tak terbatas. Minimal umur haid sembilan tahun. Minimal hamil enam bulan, maksimal empat tahun, umumnya sembilan bulan. Haram karena haid dan nifas delapan hal: shalat, puasa, membaca Al-Qur'an, menyentuh dan membawa mushaf, masuk masjid, thawaf, jima', dan bersenang-senang antara pusar dan lutut. Haram bagi orang junub lima hal: shalat, membaca Al-Qur'an, menyentuh dan membawa mushaf, thawaf, dan berdiam di masjid. Haram bagi yang berhadats tiga hal: shalat, thawaf, menyentuh dan membawa mushaf.",
+makna:[["ثلاثة دماء","tiga darah"],["على سبيل الصحة","dalam keadaan sehat (alami)"],["أسود محتدم لذاع","hitam pekat menyengat"],["عقب الولادة","sesudah melahirkan"],["أقل الحيض وأكثره وغالبه","minimal, maksimal, dan umumnya haid"],["أقل الطهر","minimal masa suci"],["الاستمتاع بما بين السرة والركبة","bersenang-senang antara pusar dan lutut"],["اللبث في المسجد","berdiam di masjid"]],
+rincian:["Haid: 1–15 hari, umumnya 6–7; suci minimal 15 hari.","Nifas: sesaat–60 hari, umumnya 40; darah melebihi batas adalah istihadhah.","Perempuan istihadhah tetap shalat-puasa dengan tata cara bersuci khusus dalam syarah.","Larangan haid-nifas 8, junub 5, hadats kecil 3, sesuai hitungan matan."],
+hasyiyah:"Ringkasan Al-Bajuri: warna hitam pekat menyengat adalah tanda darah haid kuat untuk membedakan istihadhah (tamyiz). Ketentuan qada puasa haid wajib, shalat tidak diqada, dijelaskan dalam bab puasa dan syarah.",
+dalil:[{sumber:"QS. Al-Baqarah: 222",ar:"وَيَسْأَلُونَكَ عَنِ الْمَحِيضِ قُلْ هُوَ أَذًى فَاعْتَزِلُوا النِّسَاءَ فِي الْمَحِيضِ",arti:"Mereka bertanya kepadamu tentang haid. Katakanlah: ia adalah kotoran, maka jauhilah perempuan pada masa haid."},{sumber:"HR. Bukhari & Muslim",ar:"أَلَيْسَ إِذَا حَاضَتْ لَمْ تُصَلِّ وَلَمْ تَصُمْ",arti:"Bukankah apabila perempuan haid, ia tidak shalat dan tidak puasa?"}]}
+]},
+{id:"shalat",judul:"Kitab Shalat",arab:"كتاب الصلاة",status:"part",fasal:[
+{judul:"Waktu shalat lima",matan:"الصلاة المفروضة خمس: الظهر وأول وقتها زوال الشمس وآخره إذا صار ظل كل شيء مثله بعد ظل الزوال، والعصر وأول وقتها الزيادة على ظل المثل وآخره في الاختيار إلى ظل المثلين وفي الجواز إلى غروب الشمس، والمغرب ووقتها واحد وهو غروب الشمس وبمقدار ما يؤذن ويتوضأ ويستر العورة ويقيم الصلاة ويصلي خمس ركعات، والعشاء وأول وقتها إذا غاب الشفق الأحمر وآخره في الاختيار إلى ثلث الليل وفي الجواز إلى طلوع الفجر الثاني، والصبح وأول وقتها طلوع الفجر الثاني وآخره في الاختيار إلى الإسفار وفي الجواز إلى طلوع الشمس.",
+terjemah:"Shalat fardhu ada lima. Zhuhur: awal waktunya tergelincir matahari, akhirnya bayangan sesuatu menjadi sama panjang dengannya sesudah bayangan zawal. Ashar: awalnya bertambahnya bayangan dari semisalnya, akhir waktu pilihan sampai bayangan dua kali semisal, akhir waktu boleh sampai terbenam matahari. Maghrib: waktunya satu, yaitu terbenam matahari seukuran adzan, wudhu, menutup aurat, iqamah, dan shalat lima rakaat. Isya: awalnya hilangnya mega merah, akhir pilihan sepertiga malam, akhir boleh sampai terbit fajar kedua. Shubuh: awalnya terbit fajar kedua, akhir pilihan sampai isfar (terang), akhir boleh sampai terbit matahari.",
+makna:[["الصلاة المفروضة خمس","shalat fardhu ada lima"],["زوال الشمس","tergelincirnya matahari"],["ظل كل شيء مثله","bayangan sesuatu semisal panjangnya"],["في الاختيار / في الجواز","waktu pilihan / waktu boleh"],["غاب الشفق الأحمر","hilang mega merah"],["الفجر الثاني","fajar kedua (shadiq)"],["الإسفار","terang pagi"]],
+rincian:["Waktu pilihan (ikhtiyar) adalah batas utama; waktu boleh (jawaz) batas akhir tanpa dosa menurut perincian syarah.","Maghrib dalam matan sempit; pendapat mu'tamad dalam syarah memperluas sampai hilangnya mega merah.","Awal waktu paling utama kecuali Isya dan Zhuhur saat sangat panas menurut perincian syarah."],
+hasyiyah:"Ringkasan Al-Bajuri: qaul jadid memperluas waktu Maghrib sampai hilangnya syafaq merah dan inilah yang diamalkan; matan menyebut pendapat lama. Fajar kedua adalah fajar shadiq yang menyebar horizontal.",
+dalil:[{sumber:"QS. An-Nisa: 103",ar:"إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا",arti:"Sesungguhnya shalat adalah kewajiban yang ditentukan waktunya atas orang-orang beriman."},{sumber:"QS. Al-Isra: 78",ar:"أَقِمِ الصَّلَاةَ لِدُلُوكِ الشَّمْسِ إِلَى غَسَقِ اللَّيْلِ وَقُرْآنَ الْفَجْرِ",arti:"Dirikanlah shalat sejak matahari tergelincir sampai gelap malam, dan (dirikanlah) shalat fajar."}]},
+{judul:"Syarat wajib dan shalat sunnah",matan:"فصل: وشرائط وجوب الصلاة ثلاثة أشياء: الإسلام، والبلوغ، والعقل، وهو حد التكليف. والصلوات المسنونة خمس: العيدان، والكسوفان، والاستسقاء. والسنن التابعة للفرائض سبعة عشر ركعة: ركعتا الفجر، وأربع قبل الظهر، وركعتان بعده، وأربع قبل العصر، وركعتان بعد المغرب، وثلاث بعد العشاء يوتر بواحدة منهن. وثلاث نوافل مؤكدات: صلاة الليل، وصلاة الضحى، وصلاة التراويح.",
+terjemah:"Pasal: Syarat wajib shalat ada tiga: Islam, baligh, berakal; itulah batas taklif. Shalat sunnah (berjamaah) ada lima: dua hari raya, dua gerhana, istisqa. Sunnah pengikut fardhu tujuh belas rakaat: dua rakaat fajar, empat sebelum Zhuhur, dua sesudahnya, empat sebelum Ashar, dua sesudah Maghrib, tiga sesudah Isya yang diwitirkan dengan satu di antaranya. Tiga sunnah muakkad: shalat malam, Dhuha, Tarawih.",
+makna:[["شرائط وجوب الصلاة","syarat-syarat wajib shalat"],["حد التكليف","batas pembebanan syariat"],["الصلوات المسنونة","shalat-shalat sunnah"],["السنن التابعة للفرائض","sunnah pengikut shalat fardhu"],["يوتر بواحدة منهن","diwitirkan dengan satu di antaranya"],["نوافل مؤكدات","sunnah-sunnah yang ditekankan"]],
+rincian:["Anak belum baligh tidak wajib, tetapi diperintah shalat umur tujuh dan dipukul (mendidik) umur sepuluh menurut hadis.","Rawatib 17 rakaat dalam hitungan matan termasuk witir tiga.","Shalat sunnah berjamaah lima: Idul Fitri, Idul Adha, gerhana matahari, gerhana bulan, istisqa."],
+hasyiyah:"Ringkasan Al-Bajuri: rawatib yang muakkad sepuluh rakaat menurut hadis Ibnu Umar; matan menghitung yang ghairu muakkad pula hingga tujuh belas. Witir minimal satu, maksimal sebelas.",
+dalil:[{sumber:"Hadis perintah shalat anak (HR. Abu Dawud)",ar:"مُرُوا أَوْلَادَكُمْ بِالصَّلَاةِ وَهُمْ أَبْنَاءُ سَبْعِ سِنِينَ",arti:"Perintahkan anak-anak kalian shalat ketika berumur tujuh tahun."}]},
+{judul:"Syarat sah shalat",matan:"فصل: وشرائط الصلاة قبل الدخول فيها خمسة أشياء: طهارة الأعضاء من الحدث والنجس، وستر العورة بلباس طاهر، والوقوف على مكان طاهر، والعلم بدخول الوقت، واستقبال القبلة. ويجوز ترك القبلة في حالتين: في شدة الخوف، وفي النافلة في السفر على الراحلة.",
+terjemah:"Pasal: Syarat shalat sebelum masuk di dalamnya ada lima: suci anggota dari hadats dan najis, menutup aurat dengan pakaian suci, berdiri di tempat suci, mengetahui masuknya waktu, menghadap kiblat. Boleh meninggalkan kiblat dalam dua keadaan: sangat takut (perang), dan shalat sunnah dalam safar di atas kendaraan.",
+makna:[["قبل الدخول فيها","sebelum masuk di dalamnya"],["طهارة الأعضاء من الحدث والنجس","suci anggota dari hadats dan najis"],["ستر العورة","menutup aurat"],["العلم بدخول الوقت","mengetahui masuk waktu"],["استقبال القبلة","menghadap kiblat"],["شدة الخوف","sangat takut"],["على الراحلة","di atas kendaraan"]],
+rincian:["Syarat sah harus ada sebelum takbir dan berlangsung sampai salam.","Mengetahui waktu dengan yakin atau ijtihad tanda-tanda; ragu tanpa ijtihad tidak sah.","Kiblat boleh ditinggalkan saat perang dahsyat dan sunnah safar di kendaraan."],
+hasyiyah:"Ringkasan Al-Bajuri: menutup aurat dengan pakaian suci dari atas dan samping; aurat laki-laki pusar-lutut, perempuan seluruh badan kecuali wajah-telapak dalam shalat.",
+dalil:[{sumber:"QS. Al-Baqarah: 144",ar:"فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ",arti:"Palingkanlah wajahmu ke arah Masjidil Haram."},{sumber:"QS. Al-A'raf: 31",ar:"يَا بَنِي آدَمَ خُذُوا زِينَتَكُمْ عِنْدَ كُلِّ مَسْجِدٍ",arti:"Wahai anak Adam, pakailah perhiasan (pakaian) kalian pada setiap masjid (shalat)."}]},
+{judul:"Rukun, sunnah, dan haiat shalat",matan:"فصل: وأركان الصلاة ثمانية عشر ركنًا: النية، والقيام مع القدرة، وتكبيرة الإحرام، وقراءة الفاتحة وبسم الله الرحمن الرحيم آية منها، والركوع، والطمأنينة فيه، والرفع والاعتدال، والطمأنينة فيه، والسجود، والطمأنينة فيه، والجلوس بين السجدتين، والطمأنينة فيه، والجلوس الأخير، والتشهد فيه، والصلاة على النبي صلى الله عليه وسلم فيه، والتسليمة الأولى، ونية الخروج من الصلاة، وترتيب الأركان على ما ذكرناه. وسننها قبل الدخول فيها شيئان: الأذان، والإقامة. وبعد الدخول فيها شيئان: التشهد الأول، والقنوت في الصبح وفي الوتر في النصف الثاني من شهر رمضان. وهيئاتها خمسة عشر خصلة: رفع اليدين عند تكبيرة الإحرام وعند الركوع والرفع منه، ووضع اليمين على الشمال، والتوجه، والاستعاذة، والجهر في موضعه، والإسرار في موضعه، والتأمين، وقراءة سورة بعد الفاتحة، والتكبيرات عند الرفع والخفض، وقول سمع الله لمن حمده ربنا لك الحمد، والتسبيح في الركوع والسجود، ووضع اليدين على الفخذين في الجلوس يبسط اليسرى ويقبض اليمنى إلا المسبحة فإنه يشير بها متشهدًا، والافتراش في جميع الجلسات، والتورك في الجلسة الأخيرة، والتسليمة الثانية.",
+terjemah:"Pasal: Rukun shalat delapan belas: niat, berdiri bila mampu, takbiratul ihram, membaca Al-Fatihah (basmalah ayat darinya), rukuk, thuma'ninah padanya, bangkit dan i'tidal, thuma'ninah padanya, sujud, thuma'ninah padanya, duduk antara dua sujud, thuma'ninah padanya, duduk terakhir, tasyahud padanya, shalawat kepada Nabi padanya, salam pertama, niat keluar dari shalat, dan tertib rukun. Sunnahnya sebelum masuk dua: adzan dan iqamah. Sesudah masuk dua: tasyahud awal dan qunut Shubuh serta witir paruh kedua Ramadhan. Haiatnya lima belas: mengangkat tangan saat takbir, rukuk, dan bangkit darinya; meletakkan kanan atas kiri; doa iftitah; ta'awwudz; jahr pada tempatnya; sirr pada tempatnya; amin; membaca surat sesudah Fatihah; takbir saat bangkit dan turun; membaca sami'allahu liman hamidah rabbana lakal hamd; tasbih rukuk-sujud; meletakkan tangan di paha saat duduk, kiri dibentangkan kanan digenggam kecuali telunjuk untuk isyarat tasyahud; iftirasy pada semua duduk; tawarruk pada duduk terakhir; salam kedua.",
+makna:[["أركان الصلاة","rukun-rukun shalat"],["القيام مع القدرة","berdiri bila mampu"],["تكبيرة الإحرام","takbir pembuka"],["الطمأنينة","tenang sejenak"],["الاعتدال","tegak sesudah rukuk"],["التشهد","tasyahud"],["التوجه","doa iftitah"],["الجهر والإسرار","mengeraskan dan melirihkan bacaan"],["الافتراش والتورك","duduk iftirasy dan tawarruk"]],
+rincian:["Rukun 18 hitungan matan; ulama lain menghitung 13–17 dengan menggabungkan thuma'ninah dan niat keluar.","Sunnah ab'adh (tasyahud awal, qunut) diganti sujud sahwi bila tertinggal; haiat tidak.","Fatihah wajib tiap rakaat, basmalah ayat pertamanya menurut mazhab Syafi'i."],
+hasyiyah:"Ringkasan Al-Bajuri: niat keluar dari shalat sebagai rukun adalah pendapat dalam matan; mu'tamad tidak mewajibkannya, cukup salam dengan niat salam. Qunut Shubuh sunnah ab'adh menurut mazhab Syafi'i.",
+dalil:[{sumber:"Hadis orang shalat belum benar (HR. Bukhari & Muslim)",ar:"ارْجِعْ فَصَلِّ فَإِنَّكَ لَمْ تُصَلِّ",arti:"Kembalilah dan shalatlah, karena engkau belum shalat."},{sumber:"HR. Bukhari & Muslim",ar:"صَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي",arti:"Shalatlah kalian sebagaimana kalian melihatku shalat."}]},
+{judul:"Perbedaan perempuan dan laki-laki dalam shalat",matan:"فصل: والمرأة تخالف الرجل في خمسة أشياء: فالرجل يجافي مرفقيه عن جنبيه، ويقل بطنه عن فخذيه في الركوع والسجود، ويجهر في مواضع الجهر، وإذا نابه شيء في الصلاة سبح، وعورة الرجل ما بين سرته وركبته. والمرأة تضم بعضها إلى بعض، وتخفض صوتها بحضرة الرجال الأجانب، وإذا نابها شيء في الصلاة صفقت، وجميع بدن الحرة عورة إلا وجهها وكفيها، والأمة كالرجل.",
+terjemah:"Pasal: Perempuan berbeda dari laki-laki dalam lima hal. Laki-laki menjauhkan siku dari lambungnya, mengangkat perut dari pahanya saat rukuk-sujud, mengeraskan bacaan pada tempat jahr, bila ada sesuatu dalam shalat ia bertasbih, aurat laki-laki antara pusar dan lutut. Perempuan merapatkan sebagian badannya kepada sebagian lain, merendahkan suara di hadapan laki-laki ajnabi, bila ada sesuatu ia bertepuk, seluruh badan perempuan merdeka aurat kecuali wajah dan kedua telapaknya, budak perempuan seperti laki-laki.",
+makna:[["تخالف الرجل","berbeda dari laki-laki"],["يجافي مرفقيه عن جنبيه","menjauhkan sikunya dari lambungnya"],["يقل بطنه عن فخذيه","mengangkat perutnya dari pahanya"],["إذا نابه شيء","bila menimpanya sesuatu (perlu mengingatkan)"],["تضم بعضها إلى بعض","merapatkan sebagian badannya"],["صفقت","bertepuk tangan"],["جميع بدن الحرة عورة","seluruh badan perempuan merdeka aurat"]],
+rincian:["Perbedaan ini pada haiat dan aurat, bukan rukun.","Imam salah: makmum laki-laki tasbih, perempuan tepuk punggung tangan.","Aurat shalat perempuan merdeka seluruh badan kecuali wajah dan telapak tangan."],
+hasyiyah:"Ringkasan Al-Bajuri: tepuk perempuan dengan punggung tangan kanan ke telapak kiri agar tidak menyerupai permainan. Ketentuan budak perempuan konteks historis kitab klasik.",
+dalil:[{sumber:"HR. Bukhari & Muslim",ar:"إِذَا نَابَكُمْ شَيْءٌ فِي صَلَاتِكُمْ فَلْيُسَبِّحِ الرِّجَالُ وَلْيُصَفِّقِ النِّسَاءُ",arti:"Apabila ada sesuatu menimpa kalian dalam shalat, laki-laki bertasbih dan perempuan bertepuk."}]},
+{judul:"Pembatal shalat",matan:"فصل: والذي يبطل الصلاة أحد عشر شيئًا: الكلام العمد، والعمل الكثير، والحدث، وحدوث النجاسة، وانكشاف العورة، وتغير النية، واستدبار القبلة، والأكل، والشرب، والقهقهة، والردة.",
+terjemah:"Pasal: Yang membatalkan shalat ada sebelas: berbicara sengaja, perbuatan banyak, hadats, terjadinya najis, terbukanya aurat, berubahnya niat, membelakangi kiblat, makan, minum, tertawa terbahak, dan murtad.",
+makna:[["يبطل الصلاة","membatalkan shalat"],["الكلام العمد","berbicara sengaja"],["العمل الكثير","perbuatan yang banyak"],["حدوث النجاسة","terjadinya najis"],["انكشاف العورة","terbukanya aurat"],["تغير النية","berubahnya niat"],["القهقهة","tertawa terbahak"],["الردة","murtad"]],
+rincian:["Bicara sengaja walau sedikit membatalkan; lupa/jahil ada perincian syarah.","Gerakan banyak berturut-turut di luar shalat membatalkan; sedikit tidak.","Makan-minum sengaja membatalkan walau sedikit."],
+hasyiyah:"Ringkasan Al-Bajuri: perbuatan banyak diukur dengan 'urf, misalnya tiga gerakan besar berturut-turut. Tertawa terbahak membatalkan karena ada huruf-huruf yang keluar.",
+dalil:[{sumber:"HR. Muslim",ar:"إِنَّ هَذِهِ الصَّلَاةَ لَا يَصْلُحُ فِيهَا شَيْءٌ مِنْ كَلَامِ النَّاسِ",arti:"Sesungguhnya shalat ini tidak layak di dalamnya sedikit pun perkataan manusia."}]}
+],catatan:"Bab Shalat baru terisi 6 fasal awal secara lengkap. Fasal berikutnya (jumlah rakaat, sujud sahwi, waktu terlarang, jamaah, qashar-jamak, Jumat, dua hari raya, gerhana, istisqa, shalat khauf, pakaian, jenazah) menyusul bertahap."},
+{id:"zakat",judul:"Kitab Zakat",arab:"كتاب الزكاة",status:"soon",outline:["Harta yang wajib dizakati","Zakat unta, sapi, kambing","Zakat emas-perak dan perdagangan","Zakat tanaman dan buah","Zakat fitrah","Penerima zakat (ashnaf)"]},
+{id:"puasa",judul:"Kitab Puasa",arab:"كتاب الصوم",status:"soon",outline:["Syarat wajib dan sah puasa","Fardhu dan sunnah puasa","Pembatal puasa","I'tikaf"]},
+{id:"haji",judul:"Kitab Haji",arab:"كتاب الحج",status:"soon",outline:["Syarat wajib haji","Rukun dan wajib haji","Ihram dan larangannya","Dam dan fidyah"]},
+{id:"muamalah",judul:"Kitab Buyu' dan Muamalah",arab:"كتاب البيوع وغيرها من المعاملات",status:"soon",outline:["Jual beli dan riba","Khiyar, salam, gadai","Hiwalah, dhaman, kafalah","Syirkah, wakalah, qiradh","Wadi'ah, 'ariyah, ghashab","Syuf'ah, musaqah, ijarah, ju'alah","Wakaf, hibah, luqathah, laqith"]},
+{id:"faraidh",judul:"Kitab Faraidh dan Wasiat",arab:"كتاب الفرائض والوصايا",status:"soon",outline:["Ahli waris laki-laki dan perempuan","Bagian fardhu waris","'Ashabah dan hijab","Wasiat"]},
+{id:"nikah",judul:"Kitab Nikah",arab:"كتاب النكاح",status:"soon",outline:["Akad dan wali nikah","Mahar dan walimah","Pembagian giliran istri","Khulu', talak, rujuk","Ila', zhihar, li'an","Iddah, istibra', radha'ah","Nafkah dan hadhanah"]},
+{id:"jinayat",judul:"Kitab Jinayat",arab:"كتاب الجنايات",status:"soon",outline:["Pembunuhan dan qishash","Diyat","Kaffarah pembunuhan"]},
+{id:"hudud",judul:"Kitab Hudud",arab:"كتاب الحدود",status:"soon",outline:["Had zina","Had qadzaf","Had minum khamar","Had pencurian","Had perampokan","Ta'zir dan shiyal"]},
+{id:"jihad",judul:"Kitab Jihad",arab:"كتاب الجهاد",status:"soon",outline:["Fardhu kifayah jihad","Ghanimah dan fai'","Jizyah"]},
+{id:"makanan",judul:"Kitab Buruan dan Sembelihan",arab:"كتاب الصيد والذبائح",status:"soon",outline:["Sembelihan dan buruan","Makanan halal-haram","Udhiyah (kurban) dan aqiqah"]},
+{id:"sabq",judul:"Kitab Lomba dan Panahan",arab:"كتاب السبق والرمي",status:"soon",outline:["Syarat lomba berhadiah","Panahan"]},
+{id:"sumpah",judul:"Kitab Sumpah dan Nazar",arab:"كتاب الأيمان والنذور",status:"soon",outline:["Sumpah dan kaffarahnya","Nazar"]},
+{id:"peradilan",judul:"Kitab Peradilan dan Kesaksian",arab:"كتاب الأقضية والشهادات",status:"soon",outline:["Syarat qadhi","Kesaksian","Pembagian (qismah)"]},
+{id:"itq",judul:"Kitab Memerdekakan Budak",arab:"كتاب العتق",status:"soon",outline:["Memerdekakan budak","Wala'","Tadbir, kitabah, ummul walad"]}
+];
+// Masalah dan cara menanganinya: contoh kasus yang lazim dibahas dalam bahtsul masail,
+// dijawab menurut mazhab Syafi'i dengan dalil ringkas dan rujukan kitab syarah/hasyiyah.
+// Bukan keputusan resmi bahtsul masail lembaga mana pun; untuk fatwa, rujuk guru/ulama.
+const MASALAH={
+"Pembuka pengarang":[
+{kasus:"Orang awam yang bermazhab Syafi'i sesekali mengikuti pendapat mazhab lain karena lebih mudah, misalnya tidak berwudhu lagi sesudah menyentuh istri. Bolehkah?",
+jawaban:"Boleh berpindah mazhab pada suatu masalah bila mengikuti pendapat yang mu'tamad dalam mazhab itu secara utuh pada masalah tersebut dan bukan karena main-main mencari yang ringan (tatabbu' rukhash). Yang tidak boleh adalah talfiq: mencampur pendapat hingga menghasilkan cara yang tidak diakui mazhab mana pun, misalnya wudhu tanpa membasuh kaki (mengusap kaus kaki tipis) lalu shalat dengan keyakinan sentuhan istri tidak membatalkan, padahal gabungannya batal menurut kedua mazhab. Dalil ringkas: QS. An-Nahl: 43, bertanyalah kepada ahli ilmu; kaidah: orang awam mazhabnya adalah mazhab muftinya.",
+rujukan:"Hasyiyah Al-Bajuri atas Fathul Qorib, muqaddimah; I'anatut Thalibin, muqaddimah; Bughyatul Mustarsyidin, bab taqlid."},
+{kasus:"Belajar fiqih hanya dari internet dan aplikasi tanpa guru, lalu berani memfatwakan orang lain. Bagaimana hukumnya?",
+jawaban:"Belajar dari kitab/aplikasi untuk diamalkan sendiri boleh dan berpahala, tetapi berfatwa menuntut penguasaan dalil, syarat, dan pengecualian yang biasanya diperoleh bertalaqqi kepada guru. Aplikasi seperti ini bahan belajar dan pengingat, bukan pengganti guru; masalah yang meragukan dikembalikan kepada ulama. Dalil ringkas: hadis menuntut ilmu dan peringatan berfatwa tanpa ilmu (HR. Muslim).",
+rujukan:"Fathul Qorib Al-Mujib, muqaddimah; Al-Majmu' Syarh Al-Muhadzdzab, muqaddimah adab mufti dan mustafti."}
+],
+"Macam-macam air dan pembagiannya":[
+{kasus:"Air PDAM berubah bau dan rasa karena kaporit, masih sahkah untuk wudhu?",
+jawaban:"Sah. Perubahan karena bahan yang sulit dihindari dan bercampur dalam kadar yang tidak mengubah nama air secara mutlak dimaafkan; air itu tetap air mutlak selama masih disebut air dan perubahan kaporitnya tidak dominan seperti menjadi cairan lain. Bila campuran sangat pekat hingga tak lagi disebut air, tidak sah. Dalil ringkas: QS. Al-Furqan: 48 tentang air thahur; kaidah air tetap mutlak selama sifat asalnya dominan.",
+rujukan:"Hasyiyah Al-Bajuri, bab air; I'anatut Thalibin, bab thaharah; Mughni Al-Muhtaj, bab air."},
+{kasus:"Bak mandi kecil kurang dari dua qullah, tangan basah bekas wudhu atau gayung kecipratan air bekas dipakai masuk ke dalamnya. Apakah air bak menjadi musta'mal?",
+jawaban:"Tidak otomatis. Air musta'mal ialah air sedikit yang telah dipakai mengangkat hadats dan terpisah dari anggota. Cipratan kecil yang kembali dan tidak mengubah air bak dimaafkan menurut perincian syarah, apalagi bila air bak mencapai dua qullah. Yang perlu dijaga: jangan mencelupkan tangan berhadats ke air sedikit sebelum membasuhnya, dan jangan memakai air bekas wudhu yang tertampung untuk bersuci lagi. Dalil ringkas: larangan mencelupkan tangan ke bejana sebelum dibasuh (HR. Muslim).",
+rujukan:"Fathul Qorib Al-Mujib dan Hasyiyah Al-Bajuri, fasal air; Fathul Mu'in, bab air."},
+{kasus:"Air sumur dekat septic tank berbau, tetapi warna dan rasanya tidak berubah. Suci dan sah untuk wudhu?",
+jawaban:"Bau saja belum tentu najis. Bila bau berasal dari rembesan najis dan air sumur kurang dari dua qullah, airnya najis. Bila mencapai dua qullah dan tidak berubah salah satu sifatnya karena najis, tetap suci; bau tanah/lumpur yang alami tidak menajiskan. Cara menangani: periksa sumber bau, jauhkan septic tank, dan bila ragu kuat ada rembesan, pakai air lain untuk bersuci. Dalil ringkas: hadis dua qullah (HR. Abu Dawud, Tirmidzi, Ibnu Majah).",
+rujukan:"Al-Majmu', bab air; Hasyiyah Al-Bajuri, fasal macam air; Bughyatul Mustarsyidin, bab air."}
+],
+"Kulit bangkai disamak":[
+{kasus:"Tas, sepatu, dan jaket kulit impor tidak diketahui hewan dan cara samaknya. Bolehkah dipakai shalat?",
+jawaban:"Kulit hewan yang halal/suci waktu hidup dan telah disamak suci. Bila tidak diketahui asalnya, hukum asal benda adalah suci dan boleh dipakai, kecuali ada tanda kuat berasal dari anjing/babi. Kulit babi atau anjing tetap najis walau disamak. Cara menangani: periksa label bahan; bila tertulis pigskin/porcine, hindari untuk shalat. Dalil ringkas: hadis kulit disamak menjadi suci (HR. Muslim).",
+rujukan:"Hasyiyah Al-Bajuri, fasal kulit bangkai; I'anatut Thalibin, bab najis; Mughni Al-Muhtaj, bab thaharah."},
+{kasus:"Bedug masjid dari kulit sapi, apakah suci padahal sapi itu mungkin disembelih tanpa menyebut nama Allah?",
+jawaban:"Kulit sapi yang disamak suci, baik sapi itu bangkai maupun sembelihan, karena samak menyucikan kulit selain anjing-babi. Bedug boleh dipakai dan disentuh dalam keadaan suci. Dalil ringkas: HR. Muslim tentang samak kulit.",
+rujukan:"Fathul Qorib Al-Mujib, fasal kulit bangkai; Hasyiyah Al-Bajuri pada tempat yang sama."}
+],
+"Bejana emas dan perak":[
+{kasus:"Gelas, sendok, dan piring berlapis emas/perak dipakai untuk tamu kehormatan, dan piala emas dipajang di lemari. Bagaimana hukumnya?",
+jawaban:"Memakai bejana emas-perak haram bagi laki-laki dan perempuan, termasuk untuk tamu. Lapisan emas-perak yang bila dikerik menghasilkan bahan berharga disamakan dengan bejana emas-perak menurut perincian syarah; sepuhan tipis yang tidak menghasilkan apa-apa diperselisihkan dan lebih aman ditinggalkan. Memajang/menyimpan bejana emas-perak tanpa dipakai juga haram menurut pendapat mu'tamad; piala pajangan yang bukan bejana pakai lebih ringan, tetapi memakai untuk minum tetap haram. Dalil ringkas: larangan minum pada bejana emas-perak (HR. Bukhari & Muslim).",
+rujukan:"Hasyiyah Al-Bajuri, fasal bejana; I'anatut Thalibin, bab thaharah; Tuhfatul Muhtaj, bab thaharah."},
+{kasus:"Tambalan gigi emas dan cincin perak, apakah termasuk larangan bejana emas-perak?",
+jawaban:"Tidak. Larangan fasal ini khusus bejana dan alat pakai sejenisnya. Cincin perak bagi laki-laki boleh, cincin emas haram bagi laki-laki karena dalil perhiasan, bukan karena bejana. Tambalan/gigi emas karena kebutuhan dibolehkan menurut perincian ulama, terutama bila bahan lain tidak kuat. Dalil ringkas: hadis cincin perak Nabi dan larangan emas bagi laki-laki (HR. Bukhari & Muslim; HR. Tirmidzi).",
+rujukan:"Al-Majmu', bab thaharah dan pakaian; Hasyiyah Al-Bajuri, fasal bejana."}
+],
+"Siwak":[
+{kasus:"Sikat gigi dengan pasta gigi ketika puasa, apakah menggantikan siwak dan membatalkan puasa?",
+jawaban:"Sikat gigi diniatkan siwak mendapat pahala siwak. Pasta gigi tidak membatalkan puasa selama tidak ada yang tertelan; bila tertelan sengaja, puasa batal. Karena rasa pasta kuat, lebih hati-hati memakainya sebelum fajar atau sesudah berbuka, dan berkumur sampai bersih. Kemakruhan siwak sesudah zawal bagi yang puasa adalah pendapat matan; sebagian ulama tidak memakruhkan. Dalil ringkas: hadis keutamaan siwak tiap shalat (HR. Bukhari & Muslim).",
+rujukan:"Hasyiyah Al-Bajuri, fasal siwak; I'anatut Thalibin, bab siwak dan puasa."},
+{kasus:"Bersiwak di dalam masjid dan memakai siwak milik orang lain, bagaimana adabnya?",
+jawaban:"Bersiwak di masjid boleh, tetapi jaga kebersihan dan jangan membuang sisa siwak di lantai masjid. Memakai siwak orang lain tanpa izin tidak boleh; dengan izin dan sesudah dicuci boleh, namun lebih utama siwak sendiri. Dalil ringkas: perintah menjaga kebersihan masjid dan larangan mengambil harta orang lain tanpa ridha (HR. Ahmad).",
+rujukan:"Al-Majmu', bab siwak; Fathul Mu'in, bab siwak."}
+],
+"Fardhu dan sunnah wudhu":[
+{kasus:"Kutek/cat kuku, henna, tato, lem bulu mata, dan krim wajah: apakah menghalangi sahnya wudhu?",
+jawaban:"Yang menghalangi air sampai ke kulit/kuku, seperti kutek dan lem yang membentuk lapisan, membuat wudhu tidak sah pada bagian itu dan harus dihilangkan. Henna yang hanya meninggalkan warna tanpa lapisan tidak menghalangi. Tato di bawah kulit tidak menghalangi air; wudhu sah, dan menghilangkan tato tidak wajib bila menyakitkan/berbahaya. Krim yang meresap dan tidak membentuk lapisan penghalang tidak membatalkan. Dalil ringkas: QS. Al-Ma'idah: 6 memerintahkan membasuh anggota; basuhan menuntut air sampai ke kulit.",
+rujukan:"I'anatut Thalibin, bab wudhu; Hasyiyah Al-Bajuri, fasal wudhu; Bughyatul Mustarsyidin, bab wudhu."},
+{kasus:"Sesudah shalat baru ketahuan ada bagian tumit/siku yang kering tidak terkena air. Bagaimana shalatnya?",
+jawaban:"Wudhu dan shalatnya tidak sah karena ada anggota fardhu yang tidak terbasuh. Ia wajib berwudhu sempurna dan mengulangi shalat itu; bila sudah lewat waktu, diqada. Bila hanya ragu sesudah selesai wudhu, keraguan sesudah ibadah tidak membatalkan. Dalil ringkas: hadis Nabi memerintahkan mengulang wudhu dan shalat kepada orang yang tumitnya kering (HR. Muslim).",
+rujukan:"Fathul Qorib Al-Mujib, fasal wudhu; Al-Majmu', bab wudhu."},
+{kasus:"Wudhu di pesawat/kereta dengan air sangat sedikit, urutan basuhan tertukar karena sempit. Sahkah?",
+jawaban:"Tertib adalah fardhu menurut mazhab Syafi'i; basuhan yang tertukar tidak dihitung pada tempatnya, jadi ulangi bagian yang salah urutan dan sesudahnya. Dengan air sedikit, cukup membasuh anggota fardhu sekali merata; sunnah tiga kali ditinggalkan. Bila air benar-benar tidak ada/tidak bisa dipakai, bertayamum. Dalil ringkas: QS. Al-Ma'idah: 6 dengan urutan anggota; perintah bertakwa semampunya QS. At-Taghabun: 16.",
+rujukan:"Hasyiyah Al-Bajuri, fasal wudhu; Mughni Al-Muhtaj, bab wudhu dan tayamum."}
+],
+"Istinja dan adab buang hajat":[
+{kasus:"Istinja hanya dengan tisu kering atau tisu basah di toilet umum, sahkah?",
+jawaban:"Sah bila tisu itu suci, padat, dan membersihkan najis sampai bersih, disamakan batu dalam syarah; minimal tiga usapan dan tempatnya bersih. Tisu basah yang mengandung alkohol/parfum tetap boleh selama membersihkan dan tidak menyebarkan najis, tetapi air tetap lebih utama. Bila najis melampaui tempat keluar atau sudah kering, wajib air. Dalil ringkas: perintah istinja dengan tiga batu (HR. Abu Dawud, Nasa'i).",
+rujukan:"Hasyiyah Al-Bajuri, fasal istinja; I'anatut Thalibin, bab istinja."},
+{kasus:"Toilet duduk di rumah menghadap kiblat dan membawa HP yang berisi aplikasi Al-Qur'an ke WC. Bagaimana?",
+jawaban:"Larangan menghadap/membelakangi kiblat dalam matan untuk tempat terbuka; di bangunan tertutup dengan penghalang, menurut syarah tidak haram, walau adabnya tetap dihindari bila bisa memilih. HP berisi aplikasi Qur'an bukan mushaf; membawanya ke WC boleh, tetapi jangan membuka/membaca ayat di dalam WC dan jangan meletakkannya di tempat kotor. Dalil ringkas: HR. Bukhari & Muslim tentang adab buang hajat menghadap kiblat.",
+rujukan:"Fathul Qorib Al-Mujib dan Hasyiyah Al-Bajuri, fasal istinja; Bughyatul Mustarsyidin, bab istinja."},
+{kasus:"Waswas percikan kencing: selalu merasa celana kena percikan padahal tidak melihat najis. Bagaimana menanganinya?",
+jawaban:"Hukum asal suci; rasa waswas tanpa bukti tidak menjadikan pakaian najis. Cara menangani: istinja dan tunggu sampai tuntas, perciki celana dengan air bila ragu, lalu jangan diulang-ulang memeriksa. Nabi memperingatkan siksa kubur karena tidak bersuci dari kencing, tetapi waswas berlebihan juga dilarang diikuti. Dalil ringkas: HR. Bukhari & Muslim tentang dua kubur; kaidah yakin tidak hilang karena ragu.",
+rujukan:"Al-Majmu', bab istinja; I'anatut Thalibin, bab najis."}
+],
+"Pembatal wudhu":[
+{kasus:"Bersentuhan kulit dengan istri, ibu, anak perempuan, dan perempuan ajnabiyah di keramaian thawaf/kereta. Mana yang membatalkan?",
+jawaban:"Menurut mazhab Syafi'i, sentuhan kulit laki-laki dan perempuan ajnabiyah yang sudah menimbulkan syahwat membatalkan wudhu keduanya, sengaja atau tidak, dengan syahwat atau tidak. Istri adalah ajnabiyah dalam bab ini sehingga membatalkan. Ibu, anak perempuan, dan mahram lain tidak membatalkan. Rambut, gigi, dan kuku tidak membatalkan. Cara menangani di keramaian: jaga wudhu, pakai penghalang sarung tangan, dan berwudhu lagi bila bersentuhan. Dalil ringkas: QS. Al-Ma'idah: 6 «aw lamastumun nisa».",
+rujukan:"Hasyiyah Al-Bajuri, fasal pembatal wudhu; I'anatut Thalibin, bab pembatal wudhu."},
+{kasus:"Menyentuh kemaluan anak ketika menceboki, dan menyentuh kemaluan sendiri dari balik celana. Batalkan wudhu?",
+jawaban:"Menyentuh kemaluan manusia, termasuk anak kecil, dengan telapak tangan bagian dalam tanpa penghalang membatalkan wudhu menurut mazhab Syafi'i. Dari balik pakaian/penghalang tidak membatalkan. Cara menangani: ceboki anak dengan penghalang atau berwudhu lagi sesudahnya bila hendak shalat. Dalil ringkas: hadis menyentuh kemaluan hendaklah berwudhu (HR. Abu Dawud, Tirmidzi, Nasa'i, Ibnu Majah).",
+rujukan:"Fathul Qorib Al-Mujib, fasal pembatal wudhu; Mughni Al-Muhtaj, bab pembatal wudhu."},
+{kasus:"Keluar keputihan, darah dari luka, muntah, dan tertawa: apakah membatalkan wudhu?",
+jawaban:"Keputihan yang keluar dari jalan qubul membatalkan wudhu karena keluar dari salah satu dua jalan, dan najis menurut pendapat yang kuat, kecuali perincian cairan rahim dalam syarah. Darah luka dan muntah tidak membatalkan wudhu menurut mazhab Syafi'i, walau najisnya harus dibersihkan untuk shalat. Tertawa tidak membatalkan wudhu, tetapi terbahak dalam shalat membatalkan shalat. Dalil ringkas: pembatal wudhu terbatas pada enam hal dalam matan.",
+rujukan:"Hasyiyah Al-Bajuri, fasal pembatal wudhu; Bughyatul Mustarsyidin, bab wudhu dan najis."}
+],
+"Penyebab mandi wajib":[
+{kasus:"Bangun tidur menemukan basah pada celana, ragu mani atau madzi, dan tidak ingat mimpi. Wajib mandi?",
+jawaban:"Bila yakin mani, wajib mandi. Bila ragu antara mani dan madzi, ia boleh memilih salah satu hukumnya menurut perincian syarah: menganggapnya mani lalu mandi, atau menganggapnya madzi lalu membasuh dan berwudhu; yang lebih hati-hati mandi. Tanda mani antara lain keluar dengan syahwat dan berbau khas. Dalil ringkas: hadis melihat basah sesudah tidur (HR. Tirmidzi, Ibnu Majah).",
+rujukan:"I'anatut Thalibin, bab mandi; Hasyiyah Al-Bajuri, fasal penyebab mandi."},
+{kasus:"Berhubungan suami istri memakai kondom dan tidak keluar mani. Wajib mandi?",
+jawaban:"Wajib mandi bagi keduanya karena bertemunya dua khitan, yaitu masuknya hasyafah, walau terhalang kondom dan tidak keluar mani. Dalil ringkas: HR. Muslim, apabila khitan bertemu khitan telah wajib mandi.",
+rujukan:"Fathul Qorib Al-Mujib, fasal penyebab mandi; Al-Majmu', bab mandi."},
+{kasus:"Junub lalu datang haid, atau haid berhenti tetapi belum mandi lalu berhubungan. Bagaimana?",
+jawaban:"Junub dan haid masing-masing mewajibkan mandi; satu mandi sesudah haid berhenti dengan niat mengangkat hadats besar mencukupi keduanya. Berhubungan sebelum mandi sesudah haid berhenti haram sampai ia mandi, berdasarkan QS. Al-Baqarah: 222 «jangan dekati mereka sampai mereka suci; apabila telah bersuci...».",
+rujukan:"Hasyiyah Al-Bajuri, fasal haid; I'anatut Thalibin, bab haid."}
+],
+"Fardhu dan sunnah mandi":[
+{kasus:"Perempuan rambutnya disanggul/disambung, kuku palsu, dan mandi dengan shower tanpa urutan. Sahkah mandi wajibnya?",
+jawaban:"Mandi sah bila niat dan air sampai ke seluruh kulit serta rambut asli. Sanggul tidak wajib diurai bila air sampai ke pangkal rambut; sambungan rambut dan kuku palsu yang menghalangi air ke rambut/kuku asli harus dilepas. Urutan dan menggosok badan sunnah, bukan syarat sah. Dalil ringkas: hadis mandi Nabi (HR. Bukhari & Muslim) dan QS. Al-Ma'idah: 6.",
+rujukan:"Hasyiyah Al-Bajuri, fasal fardhu mandi; I'anatut Thalibin, bab mandi."},
+{kasus:"Niat mandi junub baru teringat di tengah mandi, dan sebagian badan sudah terbasuh. Bagaimana?",
+jawaban:"Bagian yang terbasuh sebelum niat tidak dihitung; sesudah niat, basuh ulang bagian itu dan lanjutkan sampai seluruh badan. Bila niatnya mandi sunnah lalu berubah menjadi mandi wajib di tengah, perinciannya sama: yang sesudah niat yang dihitung untuk kewajiban. Dalil ringkas: hadis niat (HR. Bukhari & Muslim).",
+rujukan:"Fathul Mu'in dan I'anatut Thalibin, bab mandi; Hasyiyah Al-Bajuri, fasal mandi."}
+],
+"Mandi sunnah tujuh belas":[
+{kasus:"Mandi Jumat dilakukan Kamis malam atau sesudah shalat Jumat, masih dapat sunnahnya?",
+jawaban:"Waktu mandi Jumat sejak fajar Jumat sampai shalat Jumat; yang paling utama menjelang berangkat. Kamis malam belum masuk waktunya dan sesudah shalat Jumat sudah lewat maksudnya, jadi tidak mendapat sunnah mandi Jumat. Perempuan yang tidak menghadiri Jumat tidak disunnahkan mandi Jumat menurut perincian syarah. Dalil ringkas: hadis mandi Jumat (HR. Bukhari & Muslim).",
+rujukan:"Hasyiyah Al-Bajuri, fasal mandi sunnah; Al-Majmu', bab shalat Jumat."},
+{kasus:"Satu mandi diniatkan junub sekaligus Jumat, sah untuk keduanya?",
+jawaban:"Sah dan mendapat keduanya bila niatnya digabung, karena mandi wajib dan sunnah dapat berkumpul dalam satu perbuatan menurut perincian ulama. Bila hanya niat Jumat tanpa niat mengangkat junub, junubnya tidak terangkat. Dalil ringkas: hadis niat (HR. Bukhari & Muslim).",
+rujukan:"I'anatut Thalibin, bab mandi; Bughyatul Mustarsyidin, bab mandi."}
+],
+"Mengusap khuf (sepatu kulit)":[
+{kasus:"Kaus kaki biasa, kaus kaki tebal, dan sepatu boot: boleh diusap menggantikan membasuh kaki?",
+jawaban:"Menurut pendapat mu'tamad mazhab Syafi'i, kaus kaki tipis yang tembus air dan tidak kuat dipakai berjalan tidak boleh diusap. Kaus kaki tebal yang menutup mata kaki, menghalangi air masuk, dan kuat dipakai berjalan memenuhi syarat khuf menurut perincian ulama, sehingga boleh diusap. Sepatu boot yang menutup mata kaki juga boleh bila syaratnya terpenuhi. Dalil ringkas: hadis mengusap khuf (HR. Bukhari & Muslim) dan masa usapan (HR. Muslim).",
+rujukan:"Hasyiyah Al-Bajuri, fasal khuf; I'anatut Thalibin, bab khuf; Bughyatul Mustarsyidin, bab khuf."},
+{kasus:"Khuf dipakai sesudah tayamum, atau masa usapan habis di tengah shalat. Bagaimana?",
+jawaban:"Khuf harus dipakai sesudah suci sempurna dengan air; dipakai sesudah tayamum tidak boleh diusap menurut perincian syarah. Bila masa habis atau khuf dilepas, usapan batal: ia membasuh kedua kaki saja bila masih suci dari hadats lain, menurut pendapat yang kuat. Bila masa habis di tengah shalat, shalatnya batal dan diulang sesudah membasuh kaki/berwudhu. Dalil ringkas: hadis masa usapan mukim dan musafir (HR. Muslim).",
+rujukan:"Fathul Qorib Al-Mujib, fasal khuf; Mughni Al-Muhtaj, bab khuf."}
+],
+"Tayamum":[
+{kasus:"Tidak ada tanah, bolehkah tayamum dengan debu dinding, karpet masjid, atau bedak?",
+jawaban:"Tayamum harus dengan tanah suci yang berdebu dan debunya menempel di tangan. Debu suci di dinding/karpet yang benar-benar berdebu termasuk dalam perincian syarah dan boleh bila debunya cukup untuk mengusap wajah dan tangan. Bedak dan kapur bukan tanah, tidak sah. Cara menangani di pesawat/rumah sakit: bawa tanah tayamum kemasan kecil. Dalil ringkas: QS. Al-Ma'idah: 6 «tayamumlah dengan tanah yang baik».",
+rujukan:"Hasyiyah Al-Bajuri, fasal tayamum; I'anatut Thalibin, bab tayamum."},
+{kasus:"Air ada tetapi hanya cukup untuk minum, atau memakai air dikhawatirkan memperparah luka/perban. Tayamum atau wudhu?",
+jawaban:"Bila air dibutuhkan untuk minum diri/orang lain/hewan yang dimuliakan, ia bertayamum dan menyimpan air untuk minum. Pemakai perban/gips: basuh bagian sehat, usap perban, dan tayamum untuk bagian yang tertutup; tidak wajib mengulang bila perban dipasang saat suci dan tidak melebihi kebutuhan. Dalil ringkas: QS. Al-Ma'idah: 6 dan hadis orang terluka yang diperintah tayamum (HR. Abu Dawud).",
+rujukan:"Fathul Qorib Al-Mujib, fasal tayamum; Al-Majmu', bab tayamum."},
+{kasus:"Sedang shalat dengan tayamum lalu melihat air, atau selesai shalat baru tahu ada air. Ulangkah?",
+jawaban:"Melihat air sebelum shalat membatalkan tayamum. Melihat air di tengah shalat fardhu: bila tayamumnya karena tidak ada air, shalat diteruskan dan sah menurut pendapat yang kuat, kecuali perincian bila ia musafir dan air di dekatnya. Selesai shalat baru melihat air tidak mewajibkan ulang bila tayamumnya sah. Dalil ringkas: kaidah ibadah yang sah tidak batal karena hal yang datang sesudahnya.",
+rujukan:"Hasyiyah Al-Bajuri, fasal tayamum; Mughni Al-Muhtaj, bab tayamum."}
+],
+"Najis dan cara menyucikannya":[
+{kasus:"Pakaian kena kencing bayi laki-laki dan perempuan yang masih ASI, muntah bayi, dan air liur anjing pada pakaian. Bagaimana menyucikannya?",
+jawaban:"Kencing bayi laki-laki yang belum makan selain ASI cukup diperciki air merata; bayi perempuan dibasuh seperti najis biasa. Muntah bayi najis dan dibasuh. Air liur/jilatan anjing najis mughallazhah: dibasuh tujuh kali salah satunya dengan tanah, termasuk pada pakaian dan badan. Dalil ringkas: hadis kencing bayi (HR. Bukhari & Muslim) dan hadis jilatan anjing (HR. Muslim).",
+rujukan:"Hasyiyah Al-Bajuri, fasal najis; I'anatut Thalibin, bab najis."},
+{kasus:"Parfum beralkohol dan hand sanitizer dipakai lalu shalat, najiskah?",
+jawaban:"Khamar najis menurut mazhab Syafi'i. Alkohol industri dalam parfum/sanitizer diperselisihkan ulama kontemporer: sebagian menyamakannya dengan khamar, sebagian membedakan karena bukan minuman yang memabukkan dan ada kebutuhan umum. Cara menangani yang hati-hati: pakai secukupnya, biarkan kering, dan bila mudah, pilih yang tanpa alkohol untuk shalat; jangan sampai waswas. Dalil ringkas: QS. Al-Ma'idah: 90 tentang khamar sebagai rijs.",
+rujukan:"Bughyatul Mustarsyidin, bab najis; I'anatut Thalibin, bab najis; pembahasan ulama kontemporer tentang alkohol industri."},
+{kasus:"Mencuci pakaian najis dengan mesin cuci dan deterjen, dan najisnya tidak diketahui tempatnya. Suci?",
+jawaban:"Mesin cuci yang mengalirkan air bersih dan membilas sampai zat, warna, rasa, dan bau najis hilang menyucikan pakaian; deterjen membantu menghilangkan najis. Bila najis tidak diketahui tempatnya, basuh seluruh pakaian/bagian yang diyakini kena. Air bekas cucian yang berubah karena najis adalah najis dan harus dibilas air bersih. Dalil ringkas: perintah membasuh najis sampai hilang sifatnya dalam syarah fasal ini.",
+rujukan:"Fathul Mu'in, bab najis; Hasyiyah Al-Bajuri, fasal najis."},
+{kasus:"Kotoran cicak/burung di lantai masjid dan bangkai cicak jatuh di bak air. Bagaimana?",
+jawaban:"Kotoran hewan najis menurut mazhab Syafi'i dan harus dibersihkan dari tempat shalat. Bangkai hewan tak berdarah mengalir seperti cicak/lalat yang jatuh ke air sedikit dan mati di dalamnya tidak menajiskan air menurut matan, selama tidak mengubah air. Cara menangani: angkat bangkainya, bersihkan lantai, dan bila air berubah bau/warna karena bangkai, ganti airnya. Dalil ringkas: matan fasal najis dan hadis lalat (HR. Bukhari).",
+rujukan:"Hasyiyah Al-Bajuri, fasal najis; Al-Majmu', bab najis."}
+],
+"Haid, nifas, istihadhah":[
+{kasus:"Darah keluar 16 hari, flek sebelum haid, dan suntik KB menyebabkan flek terus-menerus. Mana haid dan mana istihadhah?",
+jawaban:"Haid maksimal 15 hari; darah melebihi 15 hari adalah istihadhah pada kelebihannya dengan perincian tamyiz dan adat dalam syarah. Flek yang bersambung dengan haid dalam batas 15 hari dihitung haid. Pengguna KB yang flek terus: kembalikan kepada adat haidnya; di luar adat dan batas maksimal ia istihadhah, tetap shalat dan puasa dengan bersuci khusus. Karena perinciannya rumit, catat tanggal dan warna darah lalu tanyakan kepada guru. Dalil ringkas: hadis Fatimah binti Abi Hubaisy tentang istihadhah (HR. Bukhari & Muslim).",
+rujukan:"Hasyiyah Al-Bajuri, fasal haid; I'anatut Thalibin, bab haid; Bughyatul Mustarsyidin, bab haid."},
+{kasus:"Haid datang beberapa menit sebelum Maghrib saat puasa, dan suci sebelum Subuh. Bagaimana puasa dan shalatnya?",
+jawaban:"Haid datang sebelum Maghrib membatalkan puasa hari itu dan wajib qada. Suci sebelum Subuh: wajib mandi dan shalat Subuh, dan puasa hari itu sah bila niat puasa dilakukan malam hari; bila suci di tengah hari Ramadhan, ia menahan diri sisa hari dan mengqada. Shalat yang tertinggal karena haid tidak diqada, puasa diqada. Dalil ringkas: hadis Aisyah tentang qada puasa bukan shalat (HR. Bukhari & Muslim).",
+rujukan:"Fathul Qorib Al-Mujib, fasal haid dan bab puasa; Al-Majmu', bab haid."},
+{kasus:"Perempuan haid membaca Al-Qur'an dari HP, masuk masjid untuk pengajian, dan mengajar anak mengaji. Bolehkah?",
+jawaban:"Menurut mazhab Syafi'i, perempuan haid haram membaca Al-Qur'an dengan niat tilawah, menyentuh mushaf, dan berdiam di masjid. Membaca dari HP tanpa menyentuh mushaf tetap termasuk membaca Qur'an bila diniatkan tilawah; yang dibolehkan antara lain dzikir, doa, dan ayat yang dibaca sebagai dzikir/perlindungan menurut perincian syarah. Mengajar anak dengan mengeja dan mengoreksi tanpa membaca ayat utuh ada perinciannya; lebih aman memakai metode talaqqi lisan dan meminta guru lain membacakan. Masuk masjid sekadar lewat bila aman dari mengotori ada perincian, berdiam untuk pengajian tidak boleh. Dalil ringkas: hadis larangan membaca Qur'an bagi junub dan haid (HR. Tirmidzi, Ibnu Majah).",
+rujukan:"Hasyiyah Al-Bajuri, fasal haid; I'anatut Thalibin, bab haid; Bughyatul Mustarsyidin, bab haid."}
+],
+"Waktu shalat lima":[
+{kasus:"Jadwal shalat aplikasi berbeda beberapa menit antaraplikasi dan dengan adzan masjid. Ikuti yang mana?",
+jawaban:"Ikuti jadwal yang dihitung dengan kriteria yang diakui dan hati-hati, misalnya jadwal Kemenag/masjid setempat. Perbedaan beberapa menit karena ihtiyat (kehati-hatian) tidak masalah; yang penting shalat sesudah yakin masuk waktu. Shalat sebelum masuk waktu tidak sah sebagai fardhu. Dalil ringkas: QS. An-Nisa: 103 shalat ditentukan waktunya.",
+rujukan:"Hasyiyah Al-Bajuri, fasal waktu shalat; I'anatut Thalibin, bab waktu shalat."},
+{kasus:"Di pesawat matahari belum terbenam padahal di kota tujuan sudah Maghrib, dan di negeri yang malamnya sangat pendek Isya sangat larut. Bagaimana?",
+jawaban:"Waktu shalat mengikuti tempat orang itu berada. Di pesawat, Maghrib bila matahari terbenam menurut penglihatan/ketinggian pesawat; bila tidak bisa menunggu, shalat semampunya dan perincian qada dibahas ulama kontemporer. Di negeri malam pendek, Isya tetap menunggu hilangnya mega merah selama tanda itu ada; bila mega tidak hilang sampai fajar, diperkirakan waktunya. Dalil ringkas: hadis waktu-waktu shalat (HR. Muslim) dan perintah bertakwa semampunya.",
+rujukan:"Al-Majmu', bab waktu shalat; Mughni Al-Muhtaj, bab waktu shalat; fatwa ulama kontemporer tentang shalat di pesawat dan negeri kutub."},
+{kasus:"Ketiduran atau lupa sampai lewat waktu shalat. Dosa dan bagaimana menanganinya?",
+jawaban:"Tidur dan lupa adalah udzur; ia shalat segera ketika bangun/ingat dan itu waktu shalatnya, tidak berdosa bila tidurnya bukan disengaja untuk meninggalkan shalat. Sengaja menunda sampai lewat waktu berdosa besar dan tetap wajib qada. Dalil ringkas: hadis siapa lupa shalat hendaklah shalat ketika ingat (HR. Bukhari & Muslim).",
+rujukan:"Fathul Qorib Al-Mujib, fasal waktu shalat; I'anatut Thalibin, bab waktu shalat."}
+],
+"Syarat wajib dan shalat sunnah":[
+{kasus:"Orang masuk Islam, anak baligh, atau orang gila/pingsan sembuh di akhir waktu shalat. Wajib shalat waktu itu?",
+jawaban:"Bila ia menjadi mukallaf dan masih ada waktu sekadar takbiratul ihram, shalat waktu itu wajib menurut perincian syarah, dan shalat sebelumnya yang bisa dijamak dengannya juga dibahas dalam syarah. Orang gila/pingsan yang sembuh sesudah waktu habis tidak wajib qada shalat masa gilanya menurut mazhab Syafi'i. Dalil ringkas: hadis terangkat pena dari tiga orang (HR. Abu Dawud, Tirmidzi).",
+rujukan:"Hasyiyah Al-Bajuri, fasal syarat wajib shalat; Al-Majmu', bab waktu shalat."},
+{kasus:"Sedang shalat sunnah rawatib lalu iqamah dikumandangkan, dan rawatib tertinggal karena masbuk. Bagaimana?",
+jawaban:"Bila iqamah untuk shalat fardhu, jangan memulai shalat sunnah; yang sedang sunnah dan khawatir tertinggal jamaah dianjurkan meringankan atau memutusnya menurut perincian syarah. Rawatib yang tertinggal boleh diqada sesudah fardhu. Dalil ringkas: hadis bila iqamah dikumandangkan tidak ada shalat kecuali fardhu (HR. Muslim).",
+rujukan:"I'anatut Thalibin, bab shalat sunnah; Hasyiyah Al-Bajuri, fasal shalat sunnah."}
+],
+"Syarat sah shalat":[
+{kasus:"Aurat terbuka karena angin, mukena tipis menerawang, dan pakaian ketat. Sahkah shalat?",
+jawaban:"Aurat yang terbuka sedikit dan segera ditutup dimaafkan; terbuka banyak/lama membatalkan. Pakaian yang menerawang hingga warna kulit terlihat tidak menutup aurat. Pakaian ketat yang menutup warna kulit sah walau makruh karena menampakkan bentuk. Cara menangani: pakai mukena/pakaian yang tidak transparan dan periksa sebelum takbir. Dalil ringkas: QS. Al-A'raf: 31 perintah berpakaian pada setiap shalat.",
+rujukan:"Hasyiyah Al-Bajuri, fasal syarat shalat; I'anatut Thalibin, bab syarat shalat."},
+{kasus:"Sesudah shalat baru tahu pakaian/sajadah kena najis, atau arah kiblat meleset dari kompas HP. Ulangkah?",
+jawaban:"Najis yang tidak diketahui dan tidak terlihat lalu baru tahu sesudah shalat: menurut pendapat yang kuat shalatnya sah dan tidak wajib ulang, berbeda bila ia tahu lalu lupa. Kiblat: bila berijtihad dengan tanda/kompas lalu ternyata meleset, shalat sah; bila tanpa ijtihad dan ternyata salah, wajib ulang. Dalil ringkas: kaidah ijtihad kiblat dalam syarah dan hadis shalat di atas kendaraan menghadap arah perjalanan untuk sunnah.",
+rujukan:"Al-Majmu', bab syarat shalat dan kiblat; Hasyiyah Al-Bajuri, fasal syarat shalat."},
+{kasus:"Shalat di kendaraan, di pasar, dan di tempat yang kotor karena tidak ada tempat lain. Bagaimana?",
+jawaban:"Shalat fardhu di kendaraan yang berjalan tidak sah bila tidak bisa berdiri, rukuk-sujud sempurna, dan menghadap kiblat, kecuali darurat; ia shalat semampunya lalu mengulang menurut perincian syarah. Shalat di pasar sah bila tempatnya suci, walau makruh di tempat ramai/kotor. Tempat najis tidak sah untuk shalat; cari bagian yang suci atau alas suci. Dalil ringkas: syarat tempat suci dalam matan dan hadis bumi dijadikan masjid dan suci (HR. Bukhari & Muslim).",
+rujukan:"I'anatut Thalibin, bab syarat shalat; Mughni Al-Muhtaj, bab syarat shalat."}
+],
+"Rukun, sunnah, dan haiat shalat":[
+{kasus:"Lupa membaca Al-Fatihah, tidak thuma'ninah, dan bacaan salah mengubah makna. Sahkah shalat?",
+jawaban:"Fatihah rukun tiap rakaat; lupa membacanya membatalkan rakaat itu dan harus ditambah rakaat pengganti dengan sujud sahwi menurut perincian syarah. Thuma'ninah rukun; shalat terburu-buru tanpa tenang tidak sah. Kesalahan bacaan yang mengubah makna dan disengaja membatalkan; tidak sengaja wajib dibetulkan dan diulang bacaannya. Dalil ringkas: hadis orang yang shalatnya belum benar (HR. Bukhari & Muslim) dan hadis tidak ada shalat bagi yang tidak membaca Fatihah (HR. Bukhari & Muslim).",
+rujukan:"Hasyiyah Al-Bajuri, fasal rukun shalat; Al-Majmu', bab sifat shalat."},
+{kasus:"Makmum masbuk, imam sudah rukuk ketika makmum takbir. Dapat rakaat?",
+jawaban:"Bila makmum takbiratul ihram dalam keadaan berdiri lalu rukuk bersama imam dan sempat thuma'ninah sebelum imam bangkit, ia mendapat rakaat itu walau tidak membaca Fatihah, karena Fatihah ditanggung imam pada rakaat masbuk menurut mazhab Syafi'i. Bila imam sudah bangkit sebelum ia rukuk, rakaat itu tidak terhitung dan ditambah sesudah salam imam. Dalil ringkas: hadis siapa mendapat rukuk bersama imam mendapat rakaat (HR. Abu Dawud).",
+rujukan:"I'anatut Thalibin, bab shalat jamaah; Hasyiyah Al-Bajuri, fasal rukun shalat."},
+{kasus:"Lupa qunut Shubuh dan tasyahud awal, baru ingat sesudah berdiri/salam. Bagaimana?",
+jawaban:"Qunut dan tasyahud awal sunnah ab'adh; tertinggal diganti sujud sahwi sebelum salam. Bila sudah salam dan jedanya tidak lama, kembali sujud sahwi lalu salam lagi menurut perincian syarah. Bila jeda lama, shalatnya sah tanpa sujud sahwi. Dalil ringkas: hadis sujud sahwi karena lupa (HR. Bukhari & Muslim).",
+rujukan:"Fathul Qorib Al-Mujib, fasal rukun dan sunnah shalat; Mughni Al-Muhtaj, bab sujud sahwi."}
+],
+"Perbedaan perempuan dan laki-laki dalam shalat":[
+{kasus:"Perempuan menjadi imam bagi perempuan, dan perempuan mengumandangkan iqamah di mushala perempuan. Bolehkah?",
+jawaban:"Perempuan boleh menjadi imam bagi makmum perempuan dan berdiri di tengah barisan mereka. Iqamah oleh perempuan untuk jamaah perempuan boleh dengan suara sekadar didengar jamaahnya; adzan bagi perempuan diperselisihkan dan dalam mazhab Syafi'i dianjurkan iqamah tanpa adzan menurut perincian syarah. Dalil ringkas: riwayat Aisyah dan Ummu Salamah mengimami perempuan (HR. Abdurrazzaq, Baihaqi).",
+rujukan:"Al-Majmu', bab shalat jamaah; Hasyiyah Al-Bajuri, fasal perbedaan perempuan."},
+{kasus:"Telapak kaki perempuan terlihat saat sujud dan mukena tersingkap. Batalkan shalat?",
+jawaban:"Aurat perempuan dalam shalat seluruh badan kecuali wajah dan telapak tangan; telapak kaki termasuk aurat menurut pendapat mu'tamad dan harus ditutup, misalnya dengan mukena panjang atau kaus kaki. Tersingkap sedikit dan segera ditutup dimaafkan; terbuka lama membatalkan. Dalil ringkas: hadis perempuan adalah aurat dan perincian aurat shalat dalam syarah.",
+rujukan:"I'anatut Thalibin, bab syarat shalat; Hasyiyah Al-Bajuri, fasal perbedaan perempuan."},
+{kasus:"Imam salah bacaan, makmum perempuan mengingatkan dengan suara keras. Bagaimana yang benar?",
+jawaban:"Makmum laki-laki mengingatkan dengan tasbih, perempuan dengan tepuk punggung tangan kanan ke telapak kiri, sesuai matan. Perempuan membaca dengan suara keras di hadapan laki-laki ajnabi dimakruhkan/dilarang menurut perincian syarah karena fitnah suara. Dalil ringkas: HR. Bukhari & Muslim tentang tasbih laki-laki dan tepuk perempuan.",
+rujukan:"Fathul Qorib Al-Mujib, fasal perbedaan perempuan; Al-Majmu', bab sifat shalat."}
+],
+"Pembatal shalat":[
+{kasus:"HP berdering saat shalat, menggendong anak, dan menggaruk badan beberapa kali. Batalkan?",
+jawaban:"Mematikan HP dengan gerakan sedikit tidak membatalkan dan lebih utama daripada membiarkannya mengganggu jamaah. Menggendong anak yang suci pakaiannya tidak membatalkan, sebagaimana Nabi menggendong Umamah (HR. Bukhari & Muslim). Garukan/gerakan banyak berturut-turut di luar gerakan shalat, misalnya tiga gerakan besar, membatalkan; gerakan sedikit karena kebutuhan tidak. Dalil ringkas: hadis Umamah dan perincian perbuatan banyak dalam syarah.",
+rujukan:"Hasyiyah Al-Bajuri, fasal pembatal shalat; I'anatut Thalibin, bab pembatal shalat."},
+{kasus:"Berbicara karena lupa, menangis, bersin lalu mengucap hamdalah, dan sisa makanan di gigi tertelan. Bagaimana?",
+jawaban:"Berbicara sedikit karena lupa/jahil tidak membatalkan menurut perincian syarah; sengaja membatalkan walau sedikit. Menangis karena khusyuk tidak membatalkan; terbahak membatalkan. Mengucap hamdalah sesudah bersin dalam shalat tidak membatalkan bila diniatkan dzikir. Sisa makanan yang tertelan sengaja membatalkan; yang sangat sedikit dan tidak bisa dihindari dimaafkan menurut perincian syarah. Dalil ringkas: HR. Muslim shalat tidak layak di dalamnya perkataan manusia.",
+rujukan:"Al-Majmu', bab pembatal shalat; Hasyiyah Al-Bajuri, fasal pembatal shalat."},
+{kasus:"Ragu kentut atau tidak di tengah shalat, dan najis jatuh ke pakaian saat shalat. Lanjut atau batal?",
+jawaban:"Ragu kentut tanpa yakin suara/bau tidak membatalkan; lanjutkan shalat sampai yakin berhadats. Najis yang jatuh dan segera dibuang/disingkirkan tanpa menyentuhnya lama tidak membatalkan menurut perincian syarah; bila dibiarkan menempel, shalat batal. Dalil ringkas: hadis jangan keluar shalat sampai mendengar suara atau mencium bau (HR. Bukhari & Muslim).",
+rujukan:"I'anatut Thalibin, bab pembatal shalat; Mughni Al-Muhtaj, bab pembatal shalat."}
+]
+};
+const isi=document.getElementById('isi'),statusEl=document.getElementById('status');
+let tampilTerjemah=true,tampilDalil=true,tampilMakna=true,tampilHasyiyah=true,tampilMasalah=true,arabBesar=false,halaman='menu',babAktif=null;
+const badge=s=>s==='full'?'<span class="badge full">Lengkap</span>':s==='part'?'<span class="badge part">Sebagian</span>':'<span class="badge soon">Menyusul</span>';
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function renderMenu(filter=''){
+ halaman='menu';babAktif=null;
+ const list=DATA.filter(b=>(b.judul+' '+b.arab+' '+(b.fasal?b.fasal.map(f=>f.judul).join(' '):(b.outline||[]).join(' '))).toLowerCase().includes(filter.toLowerCase()));
+ statusEl.textContent='Dikerjakan bertahap per bab. Bab lengkap: Muqaddimah & Thaharah. Bab Shalat sebagian. Bab lain menyusul — ketuk bab untuk membuka.';
+ isi.innerHTML='<section class="chapter"><h2>Daftar Bab</h2><p class="note">List menu kitab — ketuk untuk membuka isinya.</p>'+list.map(b=>{
+  const jml=b.fasal?b.fasal.length+' fasal terisi':'belum terisi';
+  return `<button style="display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;margin:8px 0;padding:14px 16px" onclick="bukaBab('${b.id}')">
+   <span><b>${esc(b.judul)}</b> ${badge(b.status)}<br><small style="color:var(--muted)">${jml}</small></span>
+   <span class="ar" style="font-family:'Amiri Quran',serif;font-size:24px;color:var(--gold)">${esc(b.arab)}</span></button>`}).join('')+'</section>';
+ window.scrollTo(0,0);
+}
+function bukaBab(id){
+ const b=DATA.find(x=>x.id===id);if(!b)return;halaman='bab';babAktif=b;
+ statusEl.textContent='';
+ let h=`<button onclick="renderMenu(document.getElementById('cari').value)" style="margin-bottom:10px">← Kembali ke Daftar Bab</button>`;
+ h+=`<section class="chapter"><div class="ar">${esc(b.arab)}</div><h2>${esc(b.judul)} ${badge(b.status)}</h2>`;
+ if(b.fasal){
+  b.fasal.forEach((f,i)=>{
+   h+=`<article class="fasal"><h3>${i+1}. ${esc(f.judul)}</h3><div class="label">Matan</div><div class="matan">${esc(f.matan)}</div>`;
+   if(f.makna&&tampilMakna)h+=`<div class="label">Makna per kata / frasa</div><ul class="rincian">${f.makna.map(m=>`<li><span style="font-family:'Amiri Quran',serif;font-size:20px">${esc(m[0])}</span> — ${esc(m[1])}</li>`).join('')}</ul>`;
+   if(tampilTerjemah)h+=`<div class="label">Terjemah</div><p class="terjemah">${esc(f.terjemah)}</p>`;
+   if(f.rincian)h+=`<div class="label">Rincian</div><ul class="rincian">${f.rincian.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`;
+   if(f.hasyiyah&&tampilHasyiyah)h+=`<div class="label">Hasyiyah (ringkasan)</div><p class="terjemah">${esc(f.hasyiyah)}</p>`;
+   if(f.dalil&&tampilDalil)h+=`<div class="label">Dalil</div>${f.dalil.map(d=>`<div class="dalil"><b>${esc(d.sumber)}</b><div class="ar">${esc(d.ar)}</div><div>${esc(d.arti)}</div></div>`).join('')}`;
+   const daftarMasalah=f.masalah||MASALAH[f.judul];
+   if(daftarMasalah&&tampilMasalah)h+=`<div class="label">Masalah dan Cara Menanganinya (bahtsul masail)</div>${daftarMasalah.map(m=>`<div class="masalah"><p><b>Kasus:</b> ${esc(m.kasus)}</p><p><b>Jawaban:</b> ${esc(m.jawaban)}</p><p><b>Rujukan:</b> ${esc(m.rujukan)}</p></div>`).join('')}`;
+   h+='</article>';
+  });
+  if(b.catatan)h+=`<p class="note" style="margin-top:14px">${esc(b.catatan)}</p>`;
+ }else{
+  h+=`<p class="note">Bab ini belum terisi — dikerjakan bertahap sesudah bab sebelumnya. Rencana isi bab:</p><ul class="outline">${(b.outline||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`;
+ }
+ h+='</section>';
+ const idx=DATA.indexOf(b),prev=DATA[idx-1],next=DATA[idx+1];
+ h+='<div style="display:flex;gap:8px;justify-content:space-between;margin:12px 0">'
+  +(prev?`<button onclick="bukaBab('${prev.id}')">← ${esc(prev.judul)}</button>`:'<span></span>')
+  +(next?`<button onclick="bukaBab('${next.id}')">${esc(next.judul)} →</button>`:'<span></span>')+'</div>';
+ isi.innerHTML=h;window.scrollTo(0,0);
+}
+function refresh(){halaman==='bab'&&babAktif?bukaBab(babAktif.id):renderMenu(document.getElementById('cari').value)}
+document.getElementById('cari').addEventListener('input',e=>{if(halaman==='menu')renderMenu(e.target.value);else renderMenu(e.target.value)});
+const tog=(id,fn)=>{const el=document.getElementById(id);el.onclick=()=>{fn();el.classList.toggle('on');refresh()}};
+tog('btnTerjemah',()=>tampilTerjemah=!tampilTerjemah);
+tog('btnMakna',()=>tampilMakna=!tampilMakna);
+tog('btnHasyiyah',()=>tampilHasyiyah=!tampilHasyiyah);
+tog('btnDalil',()=>tampilDalil=!tampilDalil);
+tog('btnMasalah',()=>tampilMasalah=!tampilMasalah);
+document.getElementById('btnArab').onclick=e=>{arabBesar=!arabBesar;document.documentElement.style.setProperty('--arab',arabBesar?'38px':'30px');e.target.classList.toggle('on',arabBesar)};
+document.getElementById('btnGelap').onclick=e=>{document.body.classList.toggle('dark');e.target.textContent=document.body.classList.contains('dark')?'☀️':'🌙'};
+renderMenu();
+</script>
+</body>
+</html>
