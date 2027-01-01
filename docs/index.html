@@ -450,38 +450,35 @@ rujukan:"I'anatut Thalibin, bab pembatal shalat; Mughni Al-Muhtaj, bab pembatal 
 ]
 };
 const isi=document.getElementById('isi'),statusEl=document.getElementById('status');
-let tampilTerjemah=true,tampilDalil=true,tampilMakna=true,tampilBaca=true,tampilHasyiyah=true,tampilMasalah=true,arabBesar=false,halaman='menu',babAktif=null;
+let tampilTerjemah=true,tampilDalil=true,tampilMakna=true,tampilBaca=true,tampilHasyiyah=true,tampilMasalah=true,arabBesar=false,halaman='menu',babAktif=null,fasalAktif=null;
 const badge=s=>s==='full'?'<span class="badge full">Lengkap</span>':s==='part'?'<span class="badge part">Sebagian</span>':'<span class="badge soon">Menyusul</span>';
 function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function renderMenu(filter=''){
- halaman='menu';babAktif=null;
- const list=DATA.filter(b=>(b.judul+' '+b.arab+' '+(b.fasal?b.fasal.map(f=>f.judul).join(' '):(b.outline||[]).join(' '))).toLowerCase().includes(filter.toLowerCase()));
- statusEl.textContent='Dikerjakan bertahap per bab. Bab lengkap: Muqaddimah & Thaharah. Bab Shalat sebagian. Bab lain menyusul — ketuk bab untuk membuka.';
- isi.innerHTML='<section class="chapter"><h2>Daftar Bab</h2><p class="note">List menu kitab — ketuk untuk membuka isinya.</p>'+list.map(b=>{
+ halaman='menu';babAktif=null;fasalAktif=null;
+ const q=filter.toLowerCase();
+ const list=DATA.filter(b=>(b.judul+' '+b.arab+' '+(b.fasal?b.fasal.map(f=>f.judul).join(' '):(b.outline||[]).join(' '))).toLowerCase().includes(q));
+ statusEl.textContent='Dikerjakan bertahap per bab. Bab lengkap: Muqaddimah & Thaharah. Bab Shalat sebagian. Bab lain menyusul — ketuk bab, lalu ketuk fasal untuk membuka isinya.';
+ let h='<section class="chapter"><h2>Daftar Bab</h2><p class="note">List menu kitab — ketuk bab untuk melihat list fasalnya.</p>'+list.map(b=>{
   const jml=b.fasal?b.fasal.length+' fasal terisi':'belum terisi';
   return `<button style="display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;margin:8px 0;padding:14px 16px" onclick="bukaBab('${b.id}')">
    <span><b>${esc(b.judul)}</b> ${badge(b.status)}<br><small style="color:var(--muted)">${jml}</small></span>
    <span class="ar" style="font-family:'Amiri Quran',serif;font-size:24px;color:var(--gold)">${esc(b.arab)}</span></button>`}).join('')+'</section>';
+ if(q){
+  const hasil=[];
+  DATA.forEach(b=>{if(b.fasal)b.fasal.forEach((f,i)=>{if(f.judul.toLowerCase().includes(q))hasil.push({b,f,i})})});
+  if(hasil.length)h+='<section class="chapter"><h2>Fasal yang cocok</h2><p class="note">Ketuk fasal untuk langsung membuka isinya.</p>'+hasil.map(x=>`<button style="display:block;width:100%;text-align:left;margin:8px 0;padding:14px 16px" onclick="bukaFasal('${x.b.id}',${x.i})"><b>${x.i+1}. ${esc(x.f.judul)}</b><br><small style="color:var(--muted)">${esc(x.b.judul)}</small></button>`).join('')+'</section>';
+ }
+ isi.innerHTML=h;
  window.scrollTo(0,0);
 }
 function bukaBab(id){
- const b=DATA.find(x=>x.id===id);if(!b)return;halaman='bab';babAktif=b;
+ const b=DATA.find(x=>x.id===id);if(!b)return;halaman='bab';babAktif=b;fasalAktif=null;
  statusEl.textContent='';
  let h=`<button onclick="renderMenu(document.getElementById('cari').value)" style="margin-bottom:10px">← Kembali ke Daftar Bab</button>`;
  h+=`<section class="chapter"><div class="ar">${esc(b.arab)}</div><h2>${esc(b.judul)} ${badge(b.status)}</h2>`;
  if(b.fasal){
-  b.fasal.forEach((f,i)=>{
-   h+=`<article class="fasal"><h3>${i+1}. ${esc(f.judul)}</h3><div class="label">Matan (berharakat)</div><div class="matan">${esc(f.matan)}</div>`;
-   if(f.baca&&tampilBaca)h+=`<div class="label">Cara Baca Pesantren (makna gandul berkode)</div><div class="gandul">${f.baca.map(p=>`<span class="pot"><span class="ar">${esc(p[0])}</span><span class="kode">${esc(p[1])}</span><span class="arti">${esc(p[2])}</span></span>`).join('')}</div><p class="legenda">Kode: <b>م</b> mubtada (utawi) · <b>خ</b> khabar (iku) · <b>ف</b> fa'il (sopo/opo) · <b>مف</b> maf'ul bih (ing) · <b>ظ</b> zharaf (ingdalem) · <b>ح</b> hal (hale) · <b>ص</b> sifat (kang) · <b>ع</b> athaf (lan) · <b>ب</b> badal (rupane) · <b>ج</b> jar-majrur (kelawan/saking/maring) · <b>إ</b> istitsna (anging) · <b>ن</b> nafi (ora)</p>`;
-   if(f.makna&&tampilMakna)h+=`<div class="label">Makna per kata / frasa</div><ul class="rincian">${f.makna.map(m=>`<li><span style="font-family:'Amiri Quran',serif;font-size:20px">${esc(m[0])}</span> — ${esc(m[1])}</li>`).join('')}</ul>`;
-   if(tampilTerjemah)h+=`<div class="label">Terjemah</div><p class="terjemah">${esc(f.terjemah)}</p>`;
-   if(f.rincian)h+=`<div class="label">Rincian</div><ul class="rincian">${f.rincian.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`;
-   if(f.hasyiyah&&tampilHasyiyah)h+=`<div class="label">Hasyiyah (ringkasan)</div><p class="terjemah">${esc(f.hasyiyah)}</p>`;
-   if(f.dalil&&tampilDalil)h+=`<div class="label">Dalil</div>${f.dalil.map(d=>`<div class="dalil"><b>${esc(d.sumber)}</b><div class="ar">${esc(d.ar)}</div><div>${esc(d.arti)}</div></div>`).join('')}`;
-   const daftarMasalah=f.masalah||MASALAH[f.judul];
-   if(daftarMasalah&&tampilMasalah)h+=`<div class="label">Masalah dan Cara Menanganinya (bahtsul masail)</div>${daftarMasalah.map(m=>`<div class="masalah"><p><b>Kasus:</b> ${esc(m.kasus)}</p><p><b>Jawaban:</b> ${esc(m.jawaban)}</p><p><b>Rujukan:</b> ${esc(m.rujukan)}</p></div>`).join('')}`;
-   h+='</article>';
-  });
+  h+='<p class="note">List menu fasal — ketuk fasal untuk membuka isinya satu per satu.</p>';
+  h+=b.fasal.map((f,i)=>`<button style="display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;margin:8px 0;padding:14px 16px" onclick="bukaFasal('${b.id}',${i})"><span><b>${i+1}. ${esc(f.judul)}</b></span><span style="color:var(--gold);font-weight:800">›</span></button>`).join('');
   if(b.catatan)h+=`<p class="note" style="margin-top:14px">${esc(b.catatan)}</p>`;
  }else{
   h+=`<p class="note">Bab ini belum terisi — dikerjakan bertahap sesudah bab sebelumnya. Rencana isi bab:</p><ul class="outline">${(b.outline||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`;
@@ -493,7 +490,30 @@ function bukaBab(id){
   +(next?`<button onclick="bukaBab('${next.id}')">${esc(next.judul)} →</button>`:'<span></span>')+'</div>';
  isi.innerHTML=h;window.scrollTo(0,0);
 }
-function refresh(){halaman==='bab'&&babAktif?bukaBab(babAktif.id):renderMenu(document.getElementById('cari').value)}
+function bukaFasal(id,i){
+ const b=DATA.find(x=>x.id===id);if(!b||!b.fasal||!b.fasal[i])return;
+ halaman='fasal';babAktif=b;fasalAktif=i;
+ statusEl.textContent='';
+ const f=b.fasal[i];
+ let h=`<button onclick="bukaBab('${b.id}')" style="margin-bottom:10px">← Kembali ke List Fasal ${esc(b.judul)}</button>`;
+ h+=`<section class="chapter"><div class="ar">${esc(b.arab)}</div><h2>${esc(b.judul)} ${badge(b.status)}</h2>`;
+ h+=`<article class="fasal"><h3>${i+1}. ${esc(f.judul)}</h3><div class="label">Matan (berharakat)</div><div class="matan">${esc(f.matan)}</div>`;
+ if(f.baca&&tampilBaca)h+=`<div class="label">Cara Baca Pesantren (makna gandul berkode)</div><div class="gandul">${f.baca.map(p=>`<span class="pot"><span class="ar">${esc(p[0])}</span><span class="kode">${esc(p[1])}</span><span class="arti">${esc(p[2])}</span></span>`).join('')}</div><p class="legenda">Kode: <b>م</b> mubtada (utawi) · <b>خ</b> khabar (iku) · <b>ف</b> fa'il (sopo/opo) · <b>مف</b> maf'ul bih (ing) · <b>ظ</b> zharaf (ingdalem) · <b>ح</b> hal (hale) · <b>ص</b> sifat (kang) · <b>ع</b> athaf (lan) · <b>ب</b> badal (rupane) · <b>ج</b> jar-majrur (kelawan/saking/maring) · <b>إ</b> istitsna (anging) · <b>ن</b> nafi (ora)</p>`;
+ if(f.makna&&tampilMakna)h+=`<div class="label">Makna per kata / frasa (berharakat)</div><ul class="rincian">${f.makna.map(m=>`<li><span style="font-family:'Amiri Quran',serif;font-size:20px">${esc(m[0])}</span> — ${esc(m[1])}</li>`).join('')}</ul>`;
+ if(tampilTerjemah)h+=`<div class="label">Terjemah</div><p class="terjemah">${esc(f.terjemah)}</p>`;
+ if(f.rincian)h+=`<div class="label">Rincian</div><ul class="rincian">${f.rincian.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`;
+ if(f.hasyiyah&&tampilHasyiyah)h+=`<div class="label">Hasyiyah (ringkasan)</div><p class="terjemah">${esc(f.hasyiyah)}</p>`;
+ if(f.dalil&&tampilDalil)h+=`<div class="label">Dalil</div>${f.dalil.map(d=>`<div class="dalil"><b>${esc(d.sumber)}</b><div class="ar">${esc(d.ar)}</div><div>${esc(d.arti)}</div></div>`).join('')}`;
+ const daftarMasalah=f.masalah||MASALAH[f.judul];
+ if(daftarMasalah&&tampilMasalah)h+=`<div class="label">Masalah dan Cara Menanganinya (bahtsul masail)</div>${daftarMasalah.map(m=>`<div class="masalah"><p><b>Kasus:</b> ${esc(m.kasus)}</p><p><b>Jawaban:</b> ${esc(m.jawaban)}</p><p><b>Rujukan:</b> ${esc(m.rujukan)}</p></div>`).join('')}`;
+ h+='</article></section>';
+ const prevF=b.fasal[i-1],nextF=b.fasal[i+1];
+ h+='<div style="display:flex;gap:8px;justify-content:space-between;margin:12px 0">'
+  +(prevF?`<button onclick="bukaFasal('${b.id}',${i-1})">← ${esc(prevF.judul)}</button>`:'<span></span>')
+  +(nextF?`<button onclick="bukaFasal('${b.id}',${i+1})">${esc(nextF.judul)} →</button>`:'<span></span>')+'</div>';
+ isi.innerHTML=h;window.scrollTo(0,0);
+}
+function refresh(){if(halaman==='fasal'&&babAktif&&fasalAktif!==null)bukaFasal(babAktif.id,fasalAktif);else if(halaman==='bab'&&babAktif)bukaBab(babAktif.id);else renderMenu(document.getElementById('cari').value)}
 document.getElementById('cari').addEventListener('input',e=>{if(halaman==='menu')renderMenu(e.target.value);else renderMenu(e.target.value)});
 const tog=(id,fn)=>{const el=document.getElementById(id);el.onclick=()=>{fn();el.classList.toggle('on');refresh()}};
 tog('btnTerjemah',()=>tampilTerjemah=!tampilTerjemah);

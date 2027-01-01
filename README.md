@@ -11,7 +11,7 @@ Web Kitab Fathul Qorib: matan **Ghayah wa Taqrib** karya Qadhi Abu Syuja' Ahmad 
 - **Dalil** Al-Qur'an dan hadis pendukung
 - **Masalah dan Cara Menanganinya** — contoh kasus yang lazim dibahas dalam bahtsul masail NU terkait tiap fasal yang sudah terisi, dengan jawaban menurut mazhab Syafi'i, dalil ringkas, dan rujukan kitabnya (bukan keputusan resmi bahtsul masail lembaga mana pun)
 
-Dikerjakan **bertahap per bab**, tampil sebagai list menu: ketuk bab untuk membuka isinya.
+Dikerjakan **bertahap per bab**, tampil sebagai list menu bertingkat: list bab, lalu list fasal di dalam bab, ketuk fasal untuk membuka isinya satu per satu.
 
 ## Status isi
 
